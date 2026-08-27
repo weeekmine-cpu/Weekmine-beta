@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeekMine — Wireframe Funcional v4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#111;background:#fff}
+header{padding:12px 16px;border-bottom:1px solid #aaa;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:bold;cursor:pointer;text-decoration:none;color:#111}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{padding:9px 12px;border:1px solid #888;background:#eee;cursor:pointer;border-radius:3px}
+button:disabled{opacity:.45}
+#avatarButton{padding:4px 8px;display:flex;align-items:center;justify-content:center}
+#userMenu button{width:100%;text-align:left;margin:3px 0}
+main{max-width:920px;margin:auto;padding:24px 18px}
+.page{display:none}.page.active{display:block}
+.box{border:1px solid #aaa;padding:16px;margin:14px 0;border-radius:4px}
+input{width:100%;max-width:430px;padding:10px;margin:5px 0 12px;border:1px solid #999}
+input[type=file]{padding:6px}
+.muted{color:#666}.linkbtn{border:0;background:none;text-decoration:underline;padding:0;color:#111}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{border:1px solid #aaa;padding:16px;cursor:pointer}.choice.selected{outline:2px solid #111}
+.tag{display:inline-block;border:1px solid #999;padding:3px 6px;font-size:11px;margin:3px 4px 3px 0}
+.needs{border-left:5px solid #555}.ready{border-left:5px solid #aaa}.optional{border-left:5px solid #999}
+.mod{border:1px solid #aaa;padding:16px;margin:10px 0}.mod h3{margin:0 0 8px}
+.steps{padding:10px;background:#f3f3f3;border:1px solid #ccc;margin-bottom:18px}
+.tutorial-step{border-top:1px solid #ccc;padding:14px 0}.image-slot{height:140px;border:1px dashed #888;background:#f3f3f3;display:flex;align-items:center;justify-content:center;color:#666;margin:8px 0}
+.avatar-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.avatar{width:72px;height:72px;border-radius:50%;border:1px solid #999;background:#eee;object-fit:cover}
+.statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #aaa;padding:10px 12px}
+.preset{border:1px solid #aaa;padding:14px;margin:10px 0}
+.effect{margin:5px 0;color:#555}
+.note{padding:10px;background:#f8f8f8;border:1px dashed #999}
+@media(max-width:680px){.grid,.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <a class="brand" onclick="go('home')">WEEKMINE</a>
+  <nav>
+    <button onclick="go('mods')">Mods & Recursos</button>
+    <button onclick="go('tutorialIndex')">Tutoriais</button>
+    <button id="accountNavButton" onclick="openAccount()">Conta</button>
+    <div id="userMenuWrap" style="display:none;position:relative">
+      <button id="avatarButton" onclick="toggleUserMenu()" title="Conta">
+        <img id="navAvatar" alt="Avatar" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;object-fit:cover">
+      </button>
+      <div id="userMenu" class="box" style="display:none;position:absolute;right:0;top:42px;min-width:220px;background:#fff;z-index:20;margin:0">
+        <p style="margin:0 0 4px"><b id="menuUsername">Usuário WeekMine</b></p>
+        <p class="muted" id="menuEmail" style="margin-top:0"></p>
+        <button onclick="openEditProfile()">Meu perfil</button><br>
+        <button onclick="resumeFlow()">Continuar preparação</button><br>
+        <button onclick="go('tutorialIndex');closeUserMenu()">Tutoriais</button><br>
+        <button onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <h1>WeekMine</h1>
+  <p>Página inicial mínima.</p>
+  <div class="statbar"><div class="stat"><b id="verifiedCount">—</b> contas verificadas</div></div>
+  <button onclick="playNow()">JOGAR AGORA</button>
+</section>
+
+<section id="account" class="page">
+<h1>Conta</h1><div id="authMessage" class="box" style="display:none"></div>
+<div id="loginForm" class="box">
+  <h2>Login</h2>
+  <label>E-mail</label><br><input id="loginEmail" type="email" placeholder="email@exemplo.com"><br>
+  <label>Senha</label><br><input id="loginPassword" type="password" placeholder="Senha"><br>
+  <button id="loginButton" onclick="enterLogin()">Entrar</button>
+  <p>Ainda não tem uma conta? <button class="linkbtn" onclick="toggleAuth(false)">Criar conta</button></p>
+</div>
+
+<div id="registerForm" class="box" style="display:none">
+  <h2>Criar conta</h2>
+  <img id="avatarPreview" style="display:none" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='26'>W</text></svg>">
+  <p class="muted">A foto de perfil pode ser adicionada depois que o e-mail for confirmado.</p>
+  <label>Usuário</label><br><input id="registerUsername" placeholder="Nome de usuário"><br>
+  <label>E-mail</label><br><input id="registerEmail" type="email" placeholder="email@exemplo.com"><br>
+  <label>Senha</label><br><input id="registerPassword" type="password" placeholder="Senha"><br>
+  <label>Confirmar senha</label><br><input id="registerPasswordConfirm" type="password" placeholder="Confirmar senha"><br>
+  <button id="registerButton" onclick="enterRegister()">Criar conta</button>
+  <p>Já possui conta? <button class="linkbtn" onclick="toggleAuth(true)">Fazer login</button></p>
+</div>
+
+<div id="profileArea" class="box" style="display:none">
+  <h2>Minha conta</h2>
+  <div class="avatar-wrap">
+    <img id="profileAvatar" class="avatar" alt="Avatar">
+    <div>
+      <p><b id="profileUsername">Usuário WeekMine</b></p>
+      <p><span id="profileMail"></span></p>
+      <p class="muted" id="accountEdition">Edição: ainda não informada</p><p class="muted" id="accountProgress">Conta conectada.</p>
+    </div>
+  </div>
+  <div style="margin-top:14px">
+    <button onclick="openEditProfile()">Editar perfil</button>
+    <button onclick="resumeFlow()">Continuar preparação</button>
+    <button onclick="reanalyze()">Reanalisar dispositivo</button>
+    <button onclick="logout()">Sair</button>
+  </div>
+</div>
+<p class="muted">Conta, avatar e progresso da preparação são salvos no Supabase.</p>
+</section>
+
+
+<section id="editProfile" class="page">
+  <h1>Editar perfil</h1>
+  <div class="box">
+    <div class="avatar-wrap">
+      <img id="editAvatarPreview" class="avatar" alt="Avatar">
+      <div>
+        <label>Trocar foto de perfil (opcional)</label><br>
+        <input id="editAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewEditAvatar(event)">
+        <div class="muted">PNG, JPG ou WebP, até 2 MB. A imagem será salva no Supabase Storage.</div>
+      </div>
+    </div>
+    <br>
+    <label>Nome de usuário</label><br>
+    <input id="editUsername" placeholder="Nome de usuário"><br>
+    <label>E-mail</label><br>
+    <input id="editEmail" type="email" readonly><br>
+    <p class="muted">Neste wireframe, o e-mail não é alterado diretamente pela edição de perfil.</p>
+    <button onclick="saveProfile()">Salvar alterações</button>
+    <button onclick="cancelEditProfile()">Cancelar</button>
+  </div>
+
+  <div class="box">
+    <h2>Segurança</h2>
+    <button onclick="alert('Wireframe: aqui ficará o fluxo de alteração de senha.')">Alterar senha</button>
+  </div>
+</section>
+
+<section id="analyze" class="page">
+<div class="steps">Conta → <b>Análise</b> → Edição → Perfil → Instalação → Configurações → E-mail → Discord</div>
+<h1>Análise do dispositivo</h1>
+<p>Primeiro analisamos o que o navegador consegue informar.</p>
+<button onclick="analyze()">Analisar agora</button>
+<div id="analysisResult" class="box" style="display:none">
+  <p id="specs"></p><h2 id="recommendation"></h2>
+  <p id="recommendationDetails" class="muted"></p><p class="note">Depois disso, você escolherá qual edição do Minecraft possui: Java, Bedrock ou as duas.</p>
+  <button onclick="useRecommended()">Usar perfil recomendado</button>
+  <button onclick="manualProfile()">Escolher perfil manualmente</button>
+</div>
+</section>
+
+<section id="profiles" class="page">
+<div class="steps">Conta → Análise → Edição → <b>Perfil</b> → Instalação → Configurações → E-mail → Discord</div>
+<h1>Escolha manual</h1>
+<div class="grid">
+  <div class="choice profile" onclick="chooseProfile('leve',this)"><h2>Leve</h2><p>Foco em desempenho.</p></div>
+  <div class="choice profile" onclick="chooseProfile('medio',this)"><h2>Médio</h2><p>Equilíbrio + Distant Horizons.</p></div>
+  <div class="choice profile" onclick="chooseProfile('ultra',this)"><h2>Ultra</h2><p>Mais recursos visuais + Distant Horizons.</p></div>
+</div>
+<button id="profileNext" disabled onclick="prepareInstall()">Continuar</button>
+</section>
+
+<section id="platform" class="page">
+<div class="steps">Conta → Análise → <b>Edição</b> → Perfil → Instalação → Configurações → E-mail → Discord</div>
+<h1>Qual Minecraft você usa?</h1>
+<p>O navegador não consegue confirmar com segurança qual edição está instalada. Escolha a edição que você possui.</p>
+<div class="grid">
+  <div class="choice platform" onclick="chooseEdition('java',this)"><h2>Java</h2><p>Minecraft Java Edition.</p></div>
+  <div class="choice platform" onclick="chooseEdition('bedrock',this)"><h2>Bedrock</h2><p>Windows, celular, tablet ou console compatível.</p></div>
+  <div class="choice platform" onclick="chooseEdition('both',this)"><h2>Tenho os dois</h2><p>Java + Bedrock.</p></div>
+</div>
+
+<div id="bothOptions" class="box" style="display:none">
+  <h2>Você possui as duas edições</h2>
+  <p>Qual delas deseja preparar agora?</p>
+  <div class="grid">
+    <div class="choice both-choice" onclick="chooseBothMode('java',this)"><h3>Preparar Java</h3></div>
+    <div class="choice both-choice" onclick="chooseBothMode('bedrock',this)"><h3>Preparar Bedrock</h3></div>
+    <div class="choice both-choice" onclick="chooseBothMode('both',this)"><h3>Preparar os dois</h3><p>Faremos os dois pacotes em sequência.</p></div>
+  </div>
+</div>
+
+<button id="platformNext" disabled onclick="editionNext()">Continuar</button>
+</section>
+
+<section id="install" class="page">
+<div class="steps">Conta → Análise → Edição → Perfil → <b>Instalação</b> → Configurações → E-mail → Discord</div>
+<h1>Instalação</h1>
+<div class="box">
+  <p>Perfil: <b id="installProfile">—</b></p>
+  <p>Plataforma: <b id="installPlatform">—</b></p>
+  <p id="installMethod"></p>
+  <div id="presetSummary"></div>
+  <button onclick="simulateInstall()">Simular instalação/importação</button>
+  <p id="installStatus">Aguardando.</p>
+</div>
+</section>
+
+<section id="required" class="page">
+<div class="steps">Conta → Análise → Edição → Perfil → Instalação → <b>Configurações</b> → E-mail → Discord</div>
+<h1>Configurações do seu pacote</h1>
+<p>Os recursos aparecem como necessários, recomendados ou apenas informativos.</p>
+<div id="requiredItems"></div>
+<button onclick="go('verify')">Continuar</button>
+</section>
+
+<section id="verify" class="page">
+<div class="steps">Conta → Análise → Edição → Perfil → Instalação → Configurações → <b>E-mail</b> → Discord</div>
+<h1>Verifique seu e-mail</h1>
+<div class="box">
+  <p>Endereço da conta: <b id="verifyEmail">usuario@email.com</b></p>
+  <p>O contador público só considera contas verificadas.</p>
+  <p>O convite do Discord só é entregue após a confirmação.</p>
+  <button onclick="sendEmail()">Enviar/Reenviar verificação</button>
+  <button onclick="verifyEmail()">Simular confirmação</button>
+  <p id="emailStatus">Aguardando confirmação.</p>
+</div>
+</section>
+
+<section id="final" class="page">
+<h1>Concluído</h1>
+<div class="box">
+  <p>✓ Pacote preparado</p><p>✓ Configurações relevantes concluídas</p><p>✓ E-mail verificado</p>
+  <p><b>Agora o convite oficial do Discord é enviado/liberado para o e-mail verificado.</b></p>
+</div>
+</section>
+
+<section id="mods" class="page">
+<h1>Mods & Recursos</h1>
+<p>Cada recurso possui seção própria. Tutorial só existe quando há algo útil para configurar.</p>
+
+<h2>1. Cliente — Java</h2>
+<div id="mod-voice-java" class="mod optional">
+  <h3>Simple Voice Chat</h3>
+  <span class="tag">Todos os perfis</span><span class="tag">Imersão</span>
+  <p>Conecta automaticamente ao serviço de voz do servidor. O usuário só precisa ajustar microfone, volume e controles se quiser.</p>
+  <button onclick="openTutorial('tVoiceJava','mods','mod-voice-java')">Ver explicação</button>
+</div>
+
+<div id="mod-sodium" class="mod needs">
+  <h3>Sodium</h3>
+  <span class="tag">Java</span><span class="tag">Otimização</span>
+  <p>Melhora o desempenho gráfico. O WeekMine entrega presets prontos por perfil e também um guia de desempenho máximo.</p>
+  <button onclick="openTutorial('tSodium','mods','mod-sodium')">Ver guia de desempenho</button>
+</div>
+
+<div class="mod ready"><h3>Lithium</h3><span class="tag">Pronto para usar</span><p>Otimização de lógica. Instalado e configurado automaticamente pelo WeekMine.</p></div>
+<div class="mod ready"><h3>FerriteCore</h3><span class="tag">Pronto para usar</span><p>Redução de uso de memória. Instalado e configurado automaticamente pelo WeekMine.</p></div>
+<div class="mod ready"><h3>EntityCulling</h3><span class="tag">Pronto para usar</span><p>Evita renderização desnecessária de entidades ocultas. Automático.</p></div>
+<div class="mod ready"><h3>ModernFix</h3><span class="tag">Pronto para usar</span><p>Correções e otimizações gerais. Automático.</p></div>
+
+<div id="mod-dh" class="mod needs">
+  <h3>Distant Horizons</h3>
+  <span class="tag">Médio</span><span class="tag">Ultra</span>
+  <p>Mostra terreno distante usando LODs. O perfil Médio usa preset equilibrado; Ultra usa qualidade/distância maiores.</p>
+  <button onclick="openTutorial('tDH','mods','mod-dh')">Ver tutorial</button>
+</div>
+
+<div id="mod-iris" class="mod optional">
+  <h3>Iris / Shader</h3>
+  <span class="tag">Conforme perfil</span>
+  <p>Suporte a shaders. A configuração principal já vem pronta; a página explica como ativar/desativar e o impacto no FPS.</p>
+  <button onclick="openTutorial('tIris','mods','mod-iris')">Ver explicação</button>
+</div>
+
+<h2>2. Cliente — Bedrock</h2>
+<div id="mod-voice-bedrock" class="mod optional">
+  <h3>SimpleVoice-Geyser</h3>
+  <span class="tag">Bedrock</span><span class="tag">Opcional</span><span class="tag">Imersão</span><span class="tag">Tutorial recomendado</span>
+  <p>Permite participar do sistema de voz do WeekMine no Bedrock através de uma ponte compatível. Não é necessário para jogar, mas deixa a interação mais interessante.</p>
+  <button onclick="openTutorial('tVoiceBedrock','mods','mod-voice-bedrock')">Entender como funciona</button>
+</div>
+
+<div id="mod-actions" class="mod ready">
+  <h3>Actions & Stuff</h3>
+  <span class="tag">Médio</span><span class="tag">Ultra</span><span class="tag">Instalação automática</span>
+  <p>Pacote visual e de animações para Bedrock. O WeekMine prepara/importa o pacote automaticamente durante a instalação.</p>
+  <p class="muted">Nenhuma configuração manual é necessária em condições normais.</p>
+  <button onclick="showBedrockTroubleshooting()">Problemas com a instalação</button>
+</div>
+
+<h2>3. Conteúdo do mundo</h2>
+<div class="mod ready"><h3>Tectonic / Terralith</h3><span class="tag">Mundo</span><p>Geração e formação do terreno.</p></div>
+<div class="mod ready"><h3>Dynamic Lights</h3><span class="tag">Mundo</span><p>Iluminação dinâmica integrada à experiência.</p></div>
+<div class="mod ready"><h3>Estruturas</h3><span class="tag">Mundo</span><p>Categoria reservada para o sistema de estruturas escolhido.</p></div>
+</section>
+
+
+<section id="bedrockHelp" class="page">
+<button onclick="backFromBedrockHelp()">← Voltar</button>
+<h1>Problemas com o Client Pack Bedrock</h1>
+<p>Use esta página apenas se algum pacote que deveria ser importado automaticamente não aparecer no Minecraft.</p>
+
+<div class="box">
+  <h2>1. O Minecraft não abriu ao importar</h2>
+  <p>Feche o navegador, confirme que o Minecraft Bedrock está instalado e tente novamente pelo fluxo de instalação do WeekMine.</p>
+</div>
+
+<div class="box">
+  <h2>2. O pacote não aparece</h2>
+  <p>Reabra o Minecraft e verifique se o pacote foi importado. Se necessário, repita a instalação do perfil pelo site.</p>
+</div>
+
+<div class="box">
+  <h2>3. Actions & Stuff não está ativo</h2>
+  <p>O WeekMine tenta preparar o pacote automaticamente. Se ele não aparecer ativo, abra os recursos do Bedrock e confirme se o pacote foi importado antes de tentar novamente.</p>
+</div>
+
+<div class="box">
+  <h2>4. Ainda não funcionou</h2>
+  <p>Volte ao instalador e repita somente a etapa Bedrock. Na versão final, esta área também poderá gerar um relatório simples para o suporte.</p>
+</div>
+</section>
+
+<section id="tutorialIndex" class="page">
+<h1>Central de Tutoriais</h1>
+<p>Tutoriais e explicações separados por recurso.</p>
+<div class="mod"><h3>Simple Voice Chat — Java</h3><p>Áudio, microfone e controles. A conexão é automática.</p><button onclick="openTutorial('tVoiceJava','tutorialIndex',null)">Abrir</button></div>
+<div class="mod"><h3>SimpleVoice-Geyser — Bedrock</h3><p>Como entrar na interface de voz e permitir o microfone.</p><button onclick="openTutorial('tVoiceBedrock','tutorialIndex',null)">Abrir</button></div>
+<div class="mod"><h3>Sodium — Presets e desempenho máximo</h3><p>Leve, Médio e Ultra + solução para FPS baixo.</p><button onclick="openTutorial('tSodium','tutorialIndex',null)">Abrir</button></div>
+<div class="mod"><h3>Distant Horizons</h3><p>LODs, qualidade, distância e impacto no desempenho.</p><button onclick="openTutorial('tDH','tutorialIndex',null)">Abrir</button></div>
+<div class="mod"><h3>Iris / Shader</h3><p>Adicionar qualquer shader escolhido pelo jogador e ativar/desativar.</p><button onclick="openTutorial('tIris','tutorialIndex',null)">Abrir</button></div>
+</section>
+
+<section id="tutorialDetail" class="page">
+<button onclick="backFromTutorial()">← Voltar</button>
+<h1 id="tutorialTitle">Tutorial</h1>
+<p id="tutorialDesc"></p>
+<div id="tutorialMeta" class="note"></div>
+<div id="tutorialCustom"></div>
+
+<div class="tutorial-step"><h3>Passo 1</h3><div class="image-slot" id="tutorialImage1">CAPTURA ILUSTRATIVA — PASSO 1</div><p id="step1">Instrução será preenchida.</p></div>
+<div class="tutorial-step"><h3>Passo 2</h3><div class="image-slot" id="tutorialImage2">CAPTURA ILUSTRATIVA — PASSO 2</div><p id="step2">Instrução será preenchida.</p></div>
+<div class="tutorial-step"><h3>Passo 3</h3><div class="image-slot" id="tutorialImage3">CAPTURA ILUSTRATIVA — PASSO 3</div><p id="step3">Teste/validação da configuração.</p></div>
+<button onclick="markTutorialDone()">✓ Concluí esta configuração</button><p id="tutorialDone"></p>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = 'https://qnesztctkcuzmztwiemv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_vl4A3aTU3Nbad19I_jCStw_DQR0ay12';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let email='usuario@email.com',recommendedProfile='leve',profile=null,platform=null;
+let ownedEdition=null, bothMode=null, profileChoiceMode='recommended', installQueue=[], currentInstallIndex=0;
+let loggedIn=false, analysisDone=false, flowStage='account';
+let username='Usuário WeekMine';
+let currentAvatarSrc='';
+let pendingAvatarFile=null;
+let deviceSummary={};
+let tutorialReturnPage='tutorialIndex',tutorialReturnAnchor=null;
+
+let currentUser = null;
+
+
+async function loadVerifiedCount(){
+ const { data, error } = await supabaseClient
+   .from('site_stats')
+   .select('verified_accounts')
+   .eq('id',1)
+   .single();
+ document.getElementById('verifiedCount').textContent = error ? '—' : String(data?.verified_accounts ?? 0);
+ if(error) console.error('Falha ao carregar contador verificado:', error);
+}
+
+
+function toDbProfile(value){
+ return ({leve:'light',medio:'medium',ultra:'ultra'})[value] || null;
+}
+function fromDbProfile(value){
+ return ({light:'leve',medium:'medio',ultra:'ultra'})[value] || null;
+}
+
+async function persistProgress(extra={}){
+ if(!currentUser) return;
+ const payload={
+   minecraft_edition: ownedEdition || null,
+   preparation_target: ownedEdition==='both' ? (bothMode || null) : (ownedEdition || null),
+   recommended_profile: toDbProfile(recommendedProfile),
+   selected_profile: toDbProfile(profile),
+   flow_stage: flowStage || 'account',
+   analysis_done: !!analysisDone,
+   device_summary: deviceSummary || {},
+   ...extra
+ };
+ const { error } = await supabaseClient
+   .from('profiles')
+   .update(payload)
+   .eq('id', currentUser.id);
+ if(error) console.error('Falha ao salvar progresso:', error);
+}
+
+async function loadProfileFromDatabase(){
+ if(!currentUser) return;
+ const { data, error } = await supabaseClient
+   .from('profiles')
+   .select('username,email,avatar_url,minecraft_edition,preparation_target,recommended_profile,selected_profile,flow_stage,analysis_done,device_summary')
+   .eq('id', currentUser.id)
+   .single();
+
+ if(error){
+   console.error('Falha ao carregar perfil:', error);
+   return;
+ }
+
+ username = data.username || currentUser.user_metadata?.username || username;
+ email = data.email || currentUser.email || email;
+ currentAvatarSrc = data.avatar_url || currentUser.user_metadata?.avatar_url || currentAvatarSrc || document.getElementById('avatarPreview').src;
+ ownedEdition = data.minecraft_edition || null;
+ bothMode = ownedEdition==='both' ? (data.preparation_target || null) : null;
+ recommendedProfile = fromDbProfile(data.recommended_profile) || recommendedProfile;
+ profile = fromDbProfile(data.selected_profile);
+ flowStage = data.flow_stage || 'account';
+ analysisDone = !!data.analysis_done;
+ deviceSummary = data.device_summary || {};
+
+ document.getElementById('verifyEmail').textContent=email;
+ document.getElementById('profileMail').textContent=email;
+ document.getElementById('profileUsername').textContent=username;
+ document.getElementById('profileAvatar').src=currentAvatarSrc;
+ document.getElementById('editAvatarPreview').src=currentAvatarSrc;
+ if(deviceSummary.label){
+   document.getElementById('specs').textContent=deviceSummary.label;
+   document.getElementById('recommendation').textContent='Recomendado: '+recommendedProfile.toUpperCase();
+   document.getElementById('analysisResult').style.display=analysisDone?'block':'none';
+ }
+ updateAuthNav();
+}
+
+async function uploadAvatar(file){
+ if(!currentUser || !file) return currentAvatarSrc;
+ if(file.size > 2*1024*1024) throw new Error('A imagem deve ter no máximo 2 MB.');
+ const allowed=['image/png','image/jpeg','image/webp'];
+ if(!allowed.includes(file.type)) throw new Error('Use uma imagem PNG, JPG ou WebP.');
+
+ const ext = file.type==='image/png'?'png':(file.type==='image/webp'?'webp':'jpg');
+ const path = `${currentUser.id}/avatar.${ext}`;
+
+ const { error: uploadError } = await supabaseClient.storage
+   .from('weekmine-avatars')
+   .upload(path, file, { upsert:true, contentType:file.type, cacheControl:'3600' });
+
+ if(uploadError) throw uploadError;
+
+ const { data } = supabaseClient.storage.from('weekmine-avatars').getPublicUrl(path);
+ return data.publicUrl + '?v=' + Date.now();
+}
+
+function showAuthMessage(message, isError=false){
+ const el=document.getElementById('authMessage');
+ el.style.display='block';
+ el.textContent=message;
+ el.style.borderColor=isError?'#a00':'#777';
+}
+function clearAuthMessage(){
+ const el=document.getElementById('authMessage');
+ el.style.display='none';
+ el.textContent='';
+}
+
+async function restoreSession(){
+ const { data, error } = await supabaseClient.auth.getSession();
+ if(error){
+   console.error(error);
+   return;
+ }
+ const session=data.session;
+ if(session?.user){
+   currentUser=session.user;
+   loggedIn=true;
+   email=session.user.email || email;
+   username=session.user.user_metadata?.username || username;
+   currentAvatarSrc=session.user.user_metadata?.avatar_url || currentAvatarSrc || document.getElementById('avatarPreview').src;
+   document.getElementById('verifyEmail').textContent=email;
+   await loadProfileFromDatabase();
+   updateAuthNav();
+ }else{
+   currentUser=null;
+   loggedIn=false;
+   updateAuthNav();
+ }
+}
+
+supabaseClient.auth.onAuthStateChange((event, session)=>{
+ if(session?.user){
+   currentUser=session.user;
+   loggedIn=true;
+   email=session.user.email || email;
+   username=session.user.user_metadata?.username || username;
+   currentAvatarSrc=session.user.user_metadata?.avatar_url || currentAvatarSrc || document.getElementById('avatarPreview').src;
+ }else if(event==='SIGNED_OUT'){
+   currentUser=null;
+   loggedIn=false;
+ }
+ updateAuthNav();
+ if(session?.user && (event==='SIGNED_IN' || event==='USER_UPDATED')){
+   setTimeout(()=>loadProfileFromDatabase(),0);
+ }
+});
+
+
+const tutorialData={
+ tVoiceJava:{
+  title:'Simple Voice Chat — Java',
+  desc:'O WeekMine já prepara o mod e a conexão. Este guia serve apenas para ajustar microfone, saída de áudio, volume e controles.',
+  meta:'Java • Todos os perfis • Configuração opcional • Conexão automática pelo WeekMine.',
+  custom:'voicejava',
+  steps:[
+   'Dentro do Minecraft, pressione V para abrir a interface do Voice Chat.',
+   'Abra as configurações e escolha seu microfone e dispositivo de saída. Faça o teste de áudio.',
+   'Entre no WeekMine e confirme que o indicador do Voice Chat está conectado. Se preferir Push-to-Talk, configure a tecla nos controles.'
+  ]
+ },
+ tVoiceBedrock:{
+  title:'SimpleVoice-Geyser — Bedrock',
+  desc:'O Bedrock participa do sistema de voz através da ponte do WeekMine. O recurso é opcional: você pode jogar normalmente sem ele, mas ele torna conversas e exploração mais imersivas.',
+  meta:'Bedrock • Todos os perfis • Opcional • Tutorial guiado.',
+  custom:'voicebedrock',
+  steps:[
+   'Entre normalmente no WeekMine pelo Minecraft Bedrock e abra a opção de Voice Chat indicada pelo servidor.',
+   'Abra a interface de voz e permita o acesso ao microfone quando o navegador/dispositivo solicitar.',
+   'Confirme o estado CONECTADO e faça um teste com outro jogador. Se não ouvir nada, confira as permissões de microfone e saída de áudio.'
+  ]
+ },
+ tSodium:{
+  title:'Sodium — Presets WeekMine',
+  desc:'O Sodium melhora a renderização do Minecraft Java. O WeekMine instala o mod e aplica uma base de configuração; aqui você entende o preset recomendado e como ganhar mais FPS.',
+  meta:'Java • Todos os perfis • Tutorial de desempenho.',
+  custom:'sodium',
+  steps:[
+   'Abra Opções → Vídeo. O menu de vídeo do Sodium estará disponível automaticamente no Client Pack.',
+   'Confira Render Distance, Simulation Distance, gráficos, partículas e distância de entidades usando o preset do seu perfil.',
+   'Teste o jogo por alguns minutos. Se houver quedas, diminua primeiro Render Distance e Simulation Distance antes de mexer em opções avançadas.'
+  ]
+ },
+ tDH:{
+  title:'Distant Horizons — LODs e distância',
+  desc:'O Distant Horizons desenha versões simplificadas do terreno distante (LODs), permitindo enxergar muito além dos chunks normais.',
+  meta:'Java • Médio e Ultra • Pode aumentar uso de CPU, GPU, RAM/VRAM e armazenamento.',
+  custom:'dh',
+  steps:[
+   'Abra as configurações do Distant Horizons pelo menu do mod.',
+   'Use o preset WeekMine correspondente ao seu perfil. Médio prioriza equilíbrio; Ultra aumenta alcance e qualidade.',
+   'Durante a primeira exploração, dê tempo para os LODs serem gerados. Se houver travamentos, reduza distância/qualidade e carga de CPU.'
+  ]
+ },
+ tIris:{
+  title:'Iris — Shaders opcionais',
+  desc:'O Iris adiciona suporte a shader packs. O WeekMine não escolhe nem exige um shader: você decide qual usar.',
+  meta:'Java • Recurso opcional • Shaders podem reduzir bastante o FPS.',
+  custom:'iris',
+  steps:[
+   'Abra Opções → Vídeo → Shader Packs.',
+   'Adicione o shader escolhido à pasta de shader packs (ou arraste-o para a tela, quando suportado), atualize a lista e selecione-o.',
+   'Clique em Apply/Done e teste o desempenho. Se ficar pesado, desative o shader ou escolha um mais leve.'
+  ]
+ }
+};
+
+function go(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(['analyze','profiles','platform','install','required','verify','final'].includes(id)){
+   flowStage=id;
+   persistProgress();
+ }
+ scrollTo(0,0);
+}
+function playNow(){
+ closeUserMenu();
+ if(!loggedIn){
+   showLogin();
+   go('account');
+   return;
+ }
+ if(!analysisDone){
+   flowStage='analyze';
+   go('analyze');
+   return;
+ }
+ resumeFlow();
+}
+function showLogin(){
+ document.getElementById('loginForm').style.display='block';
+ document.getElementById('registerForm').style.display='none';
+ document.getElementById('profileArea').style.display='none';
+}
+function showProfile(){
+ document.getElementById('loginForm').style.display='none';
+ document.getElementById('registerForm').style.display='none';
+ document.getElementById('profileArea').style.display='block';
+ document.getElementById('profileMail').textContent=email;
+ document.getElementById('profileUsername').textContent=username;
+ document.getElementById('menuUsername').textContent=username;
+ document.getElementById('menuEmail').textContent=email;
+ const edLabel=ownedEdition==='both'?'Java + Bedrock':ownedEdition?ownedEdition.toUpperCase():'ainda não informada';
+ document.getElementById('accountEdition').textContent='Edição: '+edLabel;
+ if(currentAvatarSrc) document.getElementById('profileAvatar').src=currentAvatarSrc;
+ const labels={analyze:'Análise pendente',platform:'Escolha da edição',profiles:'Escolha de perfil',install:'Instalação',required:'Configurações',verify:'Verificação de e-mail',final:'Processo concluído'};
+ document.getElementById('accountProgress').textContent='Progresso atual: '+(labels[flowStage]||'Conta conectada');
+}
+
+function openEditProfile(){
+ closeUserMenu();
+ document.getElementById('editUsername').value=username;
+ document.getElementById('editEmail').value=email;
+ document.getElementById('editAvatarPreview').src=currentAvatarSrc || document.getElementById('avatarPreview').src;
+ go('editProfile');
+}
+function previewEditAvatar(e){
+ const f=e.target.files[0];
+ if(!f)return;
+ pendingAvatarFile=f;
+ const url=URL.createObjectURL(f);
+ document.getElementById('editAvatarPreview').src=url;
+}
+async function saveProfile(){
+ const newUsername=document.getElementById('editUsername').value.trim();
+ if(!newUsername){
+   alert('Informe um nome de usuário.');
+   return;
+ }
+ const saveButton=document.querySelector('#editProfile button[onclick="saveProfile()"]');
+ saveButton.disabled=true;
+ saveButton.textContent='Salvando...';
+ try{
+   let avatarUrl=currentAvatarSrc;
+   if(pendingAvatarFile) avatarUrl=await uploadAvatar(pendingAvatarFile);
+
+   const { error } = await supabaseClient
+     .from('profiles')
+     .update({ username:newUsername, avatar_url:avatarUrl || null })
+     .eq('id', currentUser.id);
+   if(error) throw error;
+
+   const { error: authError } = await supabaseClient.auth.updateUser({
+     data:{ username:newUsername, avatar_url:avatarUrl || null }
+   });
+   if(authError) console.warn('Metadados do Auth não foram atualizados:', authError);
+
+   username=newUsername;
+   currentAvatarSrc=avatarUrl || currentAvatarSrc;
+   pendingAvatarFile=null;
+   document.getElementById('editAvatarInput').value='';
+   document.getElementById('profileUsername').textContent=username;
+   document.getElementById('profileAvatar').src=currentAvatarSrc;
+   updateAuthNav();
+   showProfile();
+   go('account');
+ }catch(err){
+   alert('Não foi possível salvar o perfil: '+(err.message || err));
+ }finally{
+   saveButton.disabled=false;
+   saveButton.textContent='Salvar alterações';
+ }
+}
+function cancelEditProfile(){
+ pendingAvatarFile=null;
+ document.getElementById('editAvatarInput').value='';
+ document.getElementById('editAvatarPreview').src=currentAvatarSrc || document.getElementById('avatarPreview').src;
+ showProfile();
+ go('account');
+}
+
+
+function updateAuthNav(){
+ const accountBtn=document.getElementById('accountNavButton');
+ const wrap=document.getElementById('userMenuWrap');
+ if(loggedIn){
+   accountBtn.style.display='none';
+   wrap.style.display='block';
+   document.getElementById('navAvatar').src=currentAvatarSrc || document.getElementById('avatarPreview').src;
+   document.getElementById('menuUsername').textContent=username;
+   document.getElementById('menuEmail').textContent=email;
+ }else{
+   accountBtn.style.display='inline-block';
+   wrap.style.display='none';
+   document.getElementById('userMenu').style.display='none';
+ }
+}
+function toggleUserMenu(){
+ const menu=document.getElementById('userMenu');
+ menu.style.display=menu.style.display==='none'?'block':'none';
+}
+function closeUserMenu(){
+ document.getElementById('userMenu').style.display='none';
+}
+
+function openAccount(){
+ if(loggedIn){
+   showProfile();
+   go('account');
+ }else{
+   showLogin();
+   go('account');
+ }
+}
+function resumeFlow(){
+ if(!analysisDone){go('analyze'); return;}
+ go(flowStage==='account'?'analyze':flowStage);
+}
+function reanalyze(){
+ analysisDone=false;
+ recommendedProfile='leve';
+ profile=null;
+ platform=null;
+ flowStage='analyze';
+ document.getElementById('analysisResult').style.display='none';
+ persistProgress({minecraft_edition:null,preparation_target:null,selected_profile:null,analysis_done:false,device_summary:{}});
+ go('analyze');
+}
+async function logout(){
+ await supabaseClient.auth.signOut();
+ currentUser=null;
+ loggedIn=false;
+ analysisDone=false;
+ profile=null;
+ platform=null;
+ ownedEdition=null;
+ bothMode=null;
+ installQueue=[];
+ flowStage='account';
+ closeUserMenu();
+ updateAuthNav();
+ showLogin();
+ go('account');
+}
+function toggleAuth(login){
+ document.getElementById('profileArea').style.display='none';
+ document.getElementById('loginForm').style.display=login?'block':'none';
+ document.getElementById('registerForm').style.display=login?'none':'block';
+}
+async function enterLogin(){
+ clearAuthMessage();
+ const enteredEmail=document.getElementById('loginEmail').value.trim();
+ const password=document.getElementById('loginPassword').value;
+ if(!enteredEmail || !password){
+   showAuthMessage('Preencha e-mail e senha.', true);
+   return;
+ }
+ const btn=document.getElementById('loginButton');
+ btn.disabled=true;
+ btn.textContent='Entrando...';
+ const { data, error } = await supabaseClient.auth.signInWithPassword({
+   email: enteredEmail,
+   password
+ });
+ btn.disabled=false;
+ btn.textContent='Entrar';
+ if(error){
+   showAuthMessage('Não foi possível entrar: '+error.message, true);
+   return;
+ }
+ currentUser=data.user;
+ email=data.user.email || enteredEmail;
+ username=data.user.user_metadata?.username || username;
+ loggedIn=true;
+ document.getElementById('verifyEmail').textContent=email;
+ await loadProfileFromDatabase();
+ updateAuthNav();
+ if(!analysisDone){flowStage='analyze';go('analyze')}
+ else{showProfile();go('account')}
+}
+async function enterRegister(){
+ clearAuthMessage();
+ const enteredEmail=document.getElementById('registerEmail').value.trim();
+ const enteredUsername=document.getElementById('registerUsername').value.trim();
+ const password=document.getElementById('registerPassword').value;
+ const confirmPassword=document.getElementById('registerPasswordConfirm').value;
+
+ if(!enteredUsername || !enteredEmail || !password || !confirmPassword){
+   showAuthMessage('Preencha todos os campos obrigatórios.', true);
+   return;
+ }
+ if(password !== confirmPassword){
+   showAuthMessage('As senhas não coincidem.', true);
+   return;
+ }
+ if(password.length < 6){
+   showAuthMessage('Use uma senha com pelo menos 6 caracteres.', true);
+   return;
+ }
+
+ const btn=document.getElementById('registerButton');
+ btn.disabled=true;
+ btn.textContent='Criando...';
+
+ const { data, error } = await supabaseClient.auth.signUp({
+   email: enteredEmail,
+   password,
+   options:{
+     data:{ username: enteredUsername },
+     emailRedirectTo: 'https://weekmine-beta.vercel.app/'
+   }
+ });
+
+ btn.disabled=false;
+ btn.textContent='Criar conta';
+
+ if(error){
+   showAuthMessage('Não foi possível criar a conta: '+error.message, true);
+   return;
+ }
+
+ email=enteredEmail;
+ username=enteredUsername;
+ document.getElementById('verifyEmail').textContent=email;
+ document.getElementById('profileMail').textContent=email;
+ document.getElementById('profileUsername').textContent=username;
+
+ if(data.session){
+   currentUser=data.user;
+   loggedIn=true;
+   await loadProfileFromDatabase();
+   updateAuthNav();
+   flowStage='analyze';
+   persistProgress();
+   go('analyze');
+ }else{
+   showAuthMessage('Conta criada. Verifique seu e-mail para confirmar o cadastro antes de entrar.');
+   toggleAuth(true);
+   document.getElementById('loginEmail').value=enteredEmail;
+ }
+}
+function analyze(){
+ let mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),ram=navigator.deviceMemory||0,c=navigator.hardwareConcurrency||0;
+ recommendedProfile=mobile?(ram>=8&&c>=8?'medio':'leve'):(ram>=8&&c>=8?'ultra':(ram>=4||c>=4?'medio':'leve'));
+ const label=(mobile?'Celular/Tablet':'Desktop/Notebook')+' | RAM: '+(ram?ram+' GB estimado':'não informada')+' | Threads: '+(c||'não informado');
+ deviceSummary={mobile,deviceMemory:ram||null,hardwareConcurrency:c||null,label};
+ document.getElementById('specs').textContent=label;
+ document.getElementById('recommendation').textContent='Recomendado: '+recommendedProfile.toUpperCase();
+ document.getElementById('recommendationDetails').textContent=recommendedProfile==='leve'?'Sodium focado em FPS. Sem Distant Horizons.':recommendedProfile==='medio'?'Sodium equilibrado + Distant Horizons equilibrado.':'Sodium com maior qualidade + Distant Horizons de maior alcance.';
+ analysisDone=true;flowStage='analyze';document.getElementById('analysisResult').style.display='block';
+ persistProgress();
+}
+function useRecommended(){
+ profile=recommendedProfile;
+ profileChoiceMode='recommended';
+ flowStage='platform';
+ persistProgress();
+ go('platform');
+}
+function manualProfile(){
+ profile=null;
+ profileChoiceMode='manual';
+ flowStage='platform';
+ persistProgress();
+ go('platform');
+}
+function chooseProfile(p,e){profile=p;flowStage='profiles';persistProgress();document.querySelectorAll('.profile').forEach(x=>x.classList.remove('selected'));e.classList.add('selected');document.getElementById('profileNext').disabled=false}
+function chooseEdition(p,e){
+ ownedEdition=p;
+ bothMode=null;
+ document.querySelectorAll('.platform').forEach(x=>x.classList.remove('selected'));
+ e.classList.add('selected');
+ document.querySelectorAll('.both-choice').forEach(x=>x.classList.remove('selected'));
+ document.getElementById('bothOptions').style.display=p==='both'?'block':'none';
+ document.getElementById('platformNext').disabled=(p==='both');
+ persistProgress();
+}
+function chooseBothMode(mode,e){
+ bothMode=mode;
+ document.querySelectorAll('.both-choice').forEach(x=>x.classList.remove('selected'));
+ e.classList.add('selected');
+ document.getElementById('platformNext').disabled=false;
+ persistProgress();
+}
+function editionNext(){
+ if(!ownedEdition)return;
+ if(ownedEdition==='both' && !bothMode)return;
+ platform=(ownedEdition==='both'?bothMode:ownedEdition);
+ persistProgress();
+ if(profileChoiceMode==='manual'){flowStage='profiles';go('profiles');}
+ else prepareInstall();
+}
+function prepareInstall(){
+ if(!profile){ go('profiles'); return; }
+ installQueue=[];
+ if(ownedEdition==='both' && bothMode==='both') installQueue=['java','bedrock'];
+ else installQueue=[ownedEdition==='both'?bothMode:ownedEdition];
+ currentInstallIndex=0;
+ loadInstallStep();
+}
+function loadInstallStep(){
+ platform=installQueue[currentInstallIndex];
+ document.getElementById('installProfile').textContent=profile.toUpperCase();
+ document.getElementById('installPlatform').textContent=platform.toUpperCase()+(installQueue.length>1?' ('+(currentInstallIndex+1)+'/'+installQueue.length+')':'');
+ document.getElementById('installMethod').textContent=platform==='java'?'Preparar pacote Java e download/importação guiada.':'Preparar pacote Bedrock (.mcpack/.mcaddon) para importação.';
+ document.getElementById('presetSummary').innerHTML=platform==='java'?sodiumSummary(profile):'<div class="box"><b>Pacote Bedrock '+profile.toUpperCase()+'</b><br>Recursos serão selecionados de acordo com o perfil.</div>';
+ document.getElementById('installStatus').textContent='Aguardando.';
+ flowStage='install';
+ go('install');
+}
+function sodiumSummary(p){
+ const cfg={
+  leve:['Render: 6–8','Simulação: 4','Gráficos: Fast','Partículas: Minimal','Entity Distance: ~50%','Distant Horizons: Não'],
+  medio:['Render: 10–12','Simulação: 6','Gráficos: Fancy','Partículas: Decreased','Entity Distance: ~75%','Distant Horizons: Equilibrado'],
+  ultra:['Render: 16–20','Simulação: 8','Gráficos: Fancy','Partículas: All','Entity Distance: 100%','Distant Horizons: Qualidade']
+ };
+ return '<div class="box"><b>Preset Java '+p.toUpperCase()+'</b><br>'+cfg[p].map(x=>'• '+x).join('<br>')+'</div>'
+}
+function simulateInstall(){
+ document.getElementById('installStatus').textContent='Preparando '+platform+'...';
+ setTimeout(()=>{
+   document.getElementById('installStatus').textContent='✓ '+platform.toUpperCase()+' concluído.';
+   if(currentInstallIndex < installQueue.length-1){
+     currentInstallIndex++;
+     setTimeout(loadInstallStep,350);
+   }else{
+     buildRequired();
+     go('required');
+   }
+ },650)
+}
+function buildRequired(){
+ let h='';
+ const targets=installQueue.length?installQueue:[platform];
+ if(targets.includes('java')){
+  h+='<h2>Java</h2>';
+  h+=infoReq('Simple Voice Chat','tVoiceJava','Recomendado para imersão; conexão automática.');
+  h+=infoReq('Sodium','tSodium','Preset aplicado automaticamente; guia disponível para desempenho máximo.');
+  if(profile==='medio'||profile==='ultra')h+=infoReq('Distant Horizons','tDH','Preset já aplicado; tutorial explica ajustes de desempenho.');
+  if(profile==='ultra')h+=infoReq('Iris / Shader','tIris','Explicação opcional para ativar/desativar shader.');
+ }
+ if(targets.includes('bedrock')){
+  h+='<h2>Bedrock</h2>';
+  h+=infoReq('SimpleVoice-Geyser','tVoiceBedrock','Opcional, recomendado para maior imersão.');
+  if(profile==='medio'||profile==='ultra')h+='<div class="box ready"><b>Actions & Stuff</b><p>✓ Instalado/importado automaticamente pelo WeekMine. Nenhuma configuração manual necessária.</p><button onclick="showBedrockTroubleshooting()">Problemas com a instalação</button></div>';
+ }
+ document.getElementById('requiredItems').innerHTML=h||'<div class="box">Nenhuma configuração adicional.</div>';
+}
+function infoReq(name,id,text){return `<div class="box"><b>${name}</b><p>${text}</p><button onclick="openTutorial('${id}','required',null)">Ver tutorial/explicação</button></div>`}
+
+let bedrockHelpReturnPage='mods', bedrockHelpAnchor='mod-actions';
+function showBedrockTroubleshooting(fromPage=null){
+ bedrockHelpReturnPage=fromPage || (document.getElementById('required').classList.contains('active')?'required':'mods');
+ bedrockHelpAnchor=bedrockHelpReturnPage==='mods'?'mod-actions':null;
+ go('bedrockHelp');
+}
+function backFromBedrockHelp(){
+ go(bedrockHelpReturnPage);
+ if(bedrockHelpAnchor) setTimeout(()=>document.getElementById(bedrockHelpAnchor)?.scrollIntoView({block:'center'}),50);
+}
+
+function openTutorial(id,fromPage='tutorialIndex',anchor=null){
+ tutorialReturnPage=fromPage;tutorialReturnAnchor=anchor;
+ const t=tutorialData[id];
+ document.getElementById('tutorialTitle').textContent=t.title;
+ document.getElementById('tutorialDesc').textContent=t.desc;
+ document.getElementById('tutorialMeta').textContent=t.meta;
+ document.getElementById('step1').textContent=t.steps[0];
+ document.getElementById('step2').textContent=t.steps[1];
+ document.getElementById('step3').textContent=t.steps[2];
+ document.getElementById('tutorialDone').textContent='';
+ const c=document.getElementById('tutorialCustom');c.innerHTML='';
+ c.innerHTML=tutorialExtra(t.custom);
+ const labels=tutorialImageLabels(t.custom);
+ document.getElementById('tutorialImage1').textContent=labels[0];
+ document.getElementById('tutorialImage2').textContent=labels[1];
+ document.getElementById('tutorialImage3').textContent=labels[2];
+ go('tutorialDetail')
+}
+function tutorialExtra(kind){
+ if(kind==='sodium') return sodiumTutorial();
+ if(kind==='dh') return `<div class="preset"><h3>Preset MÉDIO</h3><p>LOD moderado, qualidade equilibrada e carga de CPU conservadora.</p><div class="effect">Efeito colateral: durante geração inicial pode haver uso extra de CPU/RAM e armazenamento.</div></div>
+ <div class="preset"><h3>Preset ULTRA</h3><p>Maior alcance e qualidade de LOD.</p><div class="effect">Efeito colateral: maior consumo de CPU, GPU, RAM/VRAM e espaço em disco.</div></div>`;
+ if(kind==='voicejava') return `<div class="note"><b>Você não precisa configurar IP ou porta.</b> O Client Pack/servidor cuidará da conexão. O tutorial é para áudio e controles.</div>`;
+ if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. As imagens definitivas desta seção serão capturas da própria interface WeekMine após fecharmos o fluxo de produção.</div>`;
+ if(kind==='iris') return `<div class="note"><b>O WeekMine não recomenda um shader específico.</b> O Iris apenas fornece suporte. Cada shader possui requisitos e configurações próprias.</div>`;
+ return '';
+}
+function tutorialImageLabels(kind){
+ const map={
+  sodium:['SODIUM — tela de Video Settings','SODIUM — Render/Simulation Distance e qualidade','SODIUM — teste de FPS / ajuste final'],
+  dh:['DISTANT HORIZONS — abrir configurações','DISTANT HORIZONS — Quality/Distance/CPU','DISTANT HORIZONS — resultado dos LODs no mundo'],
+  voicejava:['VOICE CHAT — pressione V / menu principal','VOICE CHAT — microfone, speaker e volume','VOICE CHAT — indicador conectado no servidor'],
+  voicebedrock:['WEEKMINE BEDROCK — abrir Voice Chat','SIMPLEVOICE-GEYSER — permitir microfone / interface','SIMPLEVOICE-GEYSER — estado CONECTADO'],
+  iris:['IRIS — abrir Shader Packs','IRIS — adicionar e selecionar shader','IRIS — Apply / testar / desligar se necessário'],
+ };
+ return map[kind]||['CAPTURA — PASSO 1','CAPTURA — PASSO 2','CAPTURA — PASSO 3'];
+}
+function sodiumTutorial(){
+ return `
+ <div class="preset"><h3>Leve — FPS máximo</h3><p>Render: 6–8 • Simulação: 4 • Gráficos: Fast • Partículas: Minimal • Entidades: ~50%.</p><div class="effect">Troca: menor alcance visual, menos partículas e objetos distantes aparecendo mais tarde.</div></div>
+ <div class="preset"><h3>Médio — Equilibrado</h3><p>Render: 10–12 • Simulação: 6 • Gráficos: Fancy • Partículas: Decreased • Entidades: ~75%.</p><div class="effect">Troca: consumo moderado; Distant Horizons acrescenta carga durante geração de LODs.</div></div>
+ <div class="preset"><h3>Ultra — Qualidade</h3><p>Render: 16–20 • Simulação: 8 • Gráficos: Fancy • Partículas: All • Entidades: 100%.</p><div class="effect">Troca: maior uso de CPU/GPU e memória. Shader continua sendo opcional.</div></div>
+ <div class="note"><b>Desempenho máximo:</b> reduza primeiro Render Distance e Simulation Distance. Evite alterar opções avançadas sem necessidade; o Sodium já habilita automaticamente as otimizações compatíveis com o sistema.</div>`;
+}
+function backFromTutorial(){go(tutorialReturnPage);if(tutorialReturnAnchor)setTimeout(()=>document.getElementById(tutorialReturnAnchor)?.scrollIntoView({block:'center'}),50)}
+function markTutorialDone(){document.getElementById('tutorialDone').textContent='✓ Marcado como concluído neste protótipo.'}
+async function sendEmail(){
+ const target=email || document.getElementById('loginEmail').value.trim();
+ if(!target){
+   document.getElementById('emailStatus').textContent='Informe um e-mail válido.';
+   return;
+ }
+ const { error } = await supabaseClient.auth.resend({
+   type:'signup',
+   email:target,
+   options:{ emailRedirectTo:'https://weekmine-beta.vercel.app/' }
+ });
+ document.getElementById('emailStatus').textContent=error
+   ? 'Não foi possível reenviar: '+error.message
+   : 'E-mail de verificação reenviado para '+target+'.';
+}
+async function verifyEmail(){
+ const { data, error } = await supabaseClient.auth.getUser();
+ if(error){
+   document.getElementById('emailStatus').textContent='Não foi possível verificar o estado da conta.';
+   return;
+ }
+ if(data.user?.email_confirmed_at || data.user?.confirmed_at){
+   document.getElementById('emailStatus').textContent='✓ E-mail confirmado.';
+   flowStage='final';
+   persistProgress();
+   loadVerifiedCount();
+   setTimeout(()=>go('final'),450);
+ }else{
+   document.getElementById('emailStatus').textContent='O e-mail ainda não foi confirmado. Verifique sua caixa de entrada e tente novamente.';
+ }
+}
+// Estado inicial WeekMine v9 — Supabase real
+currentAvatarSrc=document.getElementById('avatarPreview').src;
+document.getElementById('profileAvatar').src=currentAvatarSrc;
+document.getElementById('editAvatarPreview').src=currentAvatarSrc;
+showLogin();
+updateAuthNav();
+restoreSession();
+loadVerifiedCount();
+</script>
+</body></html>
