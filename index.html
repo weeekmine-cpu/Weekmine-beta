@@ -2,37 +2,75 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WeekMine — Wireframe Funcional v4</title>
+<title>WeekMine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Pixelify+Sans:wght@400;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+body{margin:0;background:#080808}
+:root{--px:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+@keyframes sobe{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-520px);opacity:0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pulsa{0%,100%{transform:rotate(45deg) scale(1);box-shadow:0 0 0 6px #2a1440,0 0 40px rgba(168,85,247,.5),inset 0 0 30px rgba(138,43,226,.5)}50%{transform:rotate(45deg) scale(1.05);box-shadow:0 0 0 6px #2a1440,0 0 90px rgba(192,132,252,.9),inset 0 0 50px rgba(168,85,247,.9)}}
+@keyframes miolo{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(225deg) scale(.86)}}
+@keyframes nucleo{0%,100%{transform:rotate(45deg) scale(1);box-shadow:0 0 24px #c084fc}50%{transform:rotate(45deg) scale(1.35);box-shadow:0 0 44px #f3e8ff,0 0 80px #a855f7}}
+@keyframes onda{from{transform:rotate(45deg) scale(.4);opacity:.9}to{transform:rotate(45deg) scale(2.6);opacity:0}}
+.vx{animation:gira 90s linear infinite}
+.p1{animation:pulsa 3.2s ease-in-out infinite}.p2{animation:miolo 9s ease-in-out infinite}.p3{animation:nucleo 1.6s ease-in-out infinite}
+.onda{position:absolute;width:118px;height:118px;border:3px solid #c084fc;animation:onda 3.6s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.vx,.p1,.p2,.p3,.onda,.pt{animation:none!important}}
+.pt{position:absolute;bottom:0;animation:sobe linear infinite}
+@media(max-width:700px){.titulo{font-size:58px!important;letter-spacing:1px!important}.h2{font-size:38px!important}.nav{padding:10px 12px!important;flex-wrap:nowrap!important}.links a:not(:last-child){display:none}.vx{width:820px!important;height:820px!important;margin-left:-410px!important;margin-top:-410px!important}.cx{padding:28px!important}.main{gap:72px!important}}
+a{color:#c084fc}a:hover{color:#e9d5ff}
+.vortex{background:repeating-conic-gradient(from 0deg,rgba(138,43,226,.0) 0deg 9deg,rgba(138,43,226,.22) 9deg 12deg),radial-gradient(circle,rgba(168,85,247,.55) 0%,rgba(91,20,160,.35) 28%,rgba(8,8,8,0) 62%)}
+
+
+a{color:#c084fc}a:hover{color:#e9d5ff}
+:root{--px:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+@media(max-width:860px){.lado{display:none!important}.titulo{font-size:56px!important}.h2{font-size:32px!important}}
+
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#111;background:#fff}
-header{padding:12px 16px;border-bottom:1px solid #aaa;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{font-weight:bold;cursor:pointer;text-decoration:none;color:#111}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-button{padding:9px 12px;border:1px solid #888;background:#eee;cursor:pointer;border-radius:3px}
-button:disabled{opacity:.45}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#e8e8f0;background:#080808;background-image:linear-gradient(rgba(168,85,247,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.035) 1px,transparent 1px);background-size:16px 16px;line-height:1.6}
+body>header{position:sticky;top:0;z-index:30;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(10,8,14,.88);backdrop-filter:blur(8px);border-bottom:1px solid #2a2236}
+.brand{font-family:'Jacquard 24',serif;font-size:32px;color:#f3e8ff;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:12px;height:12px;background:#a855f7;box-shadow:0 0 0 4px #2a1440,0 0 16px #8A2BE2}
+body>header nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{font-family:'Pixelify Sans',monospace;font-size:15px;padding:10px 16px;border:1px solid #4a3570;background:#160f22;color:#e8e8f0;cursor:pointer;clip-path:var(--px);transition:background .15s,border-color .15s}
+button:hover:not(:disabled){background:#2a1440;border-color:#a855f7}
+button:disabled{opacity:.4;cursor:not-allowed}
+body>header nav>button{border-color:transparent;background:transparent;color:#cfcbe0}
+body>header nav>button:hover{background:#1c1428}
 #avatarButton{padding:4px 8px;display:flex;align-items:center;justify-content:center}
+#navAvatar{border-radius:0!important;clip-path:var(--px)}
+#userMenu{background:#120e18!important;border:1px solid #2a2236}
 #userMenu button{width:100%;text-align:left;margin:3px 0}
-main{max-width:920px;margin:auto;padding:24px 18px}
+main{max-width:920px;margin:auto;padding:40px 18px 80px}
+main:has(#home.active),main:has(#constituicao.active){max-width:none;padding:0}
 .page{display:none}.page.active{display:block}
-.box{border:1px solid #aaa;padding:16px;margin:14px 0;border-radius:4px}
-input{width:100%;max-width:430px;padding:10px;margin:5px 0 12px;border:1px solid #999}
+h1{font-family:'Jacquard 24',serif;font-weight:400;font-size:64px;line-height:1.05;color:#f3e8ff;margin:0 0 20px;text-shadow:0 0 30px rgba(138,43,226,.5)}
+h2,h3{font-family:'Pixelify Sans',monospace;font-weight:400;color:#f3e8ff}
+a{color:#c084fc}
+.box,.mod,.preset,.choice{background:#120e18;border:1px solid #2a2236;padding:22px;margin:14px 0;clip-path:var(--px)}
+input{width:100%;max-width:430px;padding:11px 12px;margin:5px 0 14px;border:1px solid #3a2d4f;background:#0c0912;color:#e8e8f0;font:inherit;outline:none}
+input:focus{border-color:#a855f7;box-shadow:0 0 0 2px rgba(168,85,247,.25)}
 input[type=file]{padding:6px}
-.muted{color:#666}.linkbtn{border:0;background:none;text-decoration:underline;padding:0;color:#111}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{border:1px solid #aaa;padding:16px;cursor:pointer}.choice.selected{outline:2px solid #111}
-.tag{display:inline-block;border:1px solid #999;padding:3px 6px;font-size:11px;margin:3px 4px 3px 0}
-.needs{border-left:5px solid #555}.ready{border-left:5px solid #aaa}.optional{border-left:5px solid #999}
-.mod{border:1px solid #aaa;padding:16px;margin:10px 0}.mod h3{margin:0 0 8px}
-.steps{padding:10px;background:#f3f3f3;border:1px solid #ccc;margin-bottom:18px}
-.tutorial-step{border-top:1px solid #ccc;padding:14px 0}.image-slot{height:140px;border:1px dashed #888;background:#f3f3f3;display:flex;align-items:center;justify-content:center;color:#666;margin:8px 0}
+label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
+.muted{color:#8f8c9c}
+.linkbtn{border:0;background:none;text-decoration:underline;padding:0;color:#c084fc;clip-path:none;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{cursor:pointer;margin:0;transition:border-color .15s,background .15s}
+.choice:hover{border-color:#6b3fa8}.choice.selected{border-color:#a855f7;background:#1d1230;box-shadow:inset 0 0 0 1px #a855f7}
+.tag{display:inline-block;border:1px solid #4a3570;color:#c084fc;padding:2px 8px;font-size:12px;margin:3px 4px 3px 0;font-family:'Pixelify Sans',monospace}
+.needs{border-left:4px solid #ff7a3c}.ready{border-left:4px solid #a855f7}.optional{border-left:4px solid #8b7bb0}
+.mod h3{margin:0 0 8px}
+.steps{padding:12px 16px;background:#0f0c14;border:1px solid #2a2236;margin-bottom:22px;font-family:'Pixelify Sans',monospace;font-size:14px;color:#8f8c9c;clip-path:var(--px)}
+.steps b{color:#c084fc;font-weight:400}
+.tutorial-step{border-top:1px solid #2a2236;padding:16px 0}
+.image-slot{height:140px;border:1px dashed #4a3570;background:#0f0c14;display:flex;align-items:center;justify-content:center;color:#8f8c9c;margin:8px 0;font-family:'Pixelify Sans',monospace}
 .avatar-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.avatar{width:72px;height:72px;border-radius:50%;border:1px solid #999;background:#eee;object-fit:cover}
-.statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #aaa;padding:10px 12px}
-.preset{border:1px solid #aaa;padding:14px;margin:10px 0}
-.effect{margin:5px 0;color:#555}
-.note{padding:10px;background:#f8f8f8;border:1px dashed #999}
-@media(max-width:680px){.grid,.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
+.avatar{width:72px;height:72px;border:1px solid #4a3570;background:#160f22;object-fit:cover;clip-path:var(--px)}
+.statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #2a2236;padding:10px 12px}
+.effect{margin:5px 0;color:#bdb9cc}
+.note{padding:12px 14px;background:#140d20;border:1px dashed #4a3570;color:#cfcbe0}
+@media(max-width:680px){body>header{padding:8px 12px;gap:4px}body>header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}body>header nav>button{padding:8px 10px;white-space:nowrap;font-size:14px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:26px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -40,6 +78,8 @@ input[type=file]{padding:6px}
 <header>
   <a class="brand" onclick="go('home')">WEEKMINE</a>
   <nav>
+    <button onclick="go('home')">Início</button>
+    <button onclick="go('constituicao')">Constituição</button>
     <button onclick="go('mods')">Mods & Recursos</button>
     <button onclick="go('tutorialIndex')">Tutoriais</button>
     <button id="accountNavButton" onclick="openAccount()">Conta</button>
@@ -61,10 +101,175 @@ input[type=file]{padding:6px}
 
 <main>
 <section id="home" class="page active">
-  <h1>WeekMine</h1>
-  <p>Página inicial mínima.</p>
-  <div class="statbar"><div class="stat"><b id="verifiedCount">—</b> contas verificadas</div></div>
-  <button onclick="playNow()">JOGAR AGORA</button>
+<div style="min-height: 100vh; background-color: #080808; background-image: radial-gradient(ellipse at 15% 55%, rgba(138,43,226,.10), transparent 45%), radial-gradient(ellipse at 85% 80%, rgba(176,48,106,.08), transparent 45%), linear-gradient(rgba(168,85,247,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,.035) 1px, transparent 1px); background-size: auto, auto, 16px 16px, 16px 16px; color: #e8e8f0; font-family: Outfit, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="position: relative; overflow: hidden; padding: 24px 24px 200px; background: linear-gradient(#0c0614, #12081f 55%, #080808)">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<div id="pts" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
+</div>
+<div class="vortex vx" aria-hidden="true" style="position: absolute; left: 50%; top: 380px; width: 1300px; height: 1300px; margin-left: -650px; margin-top: -650px; border-radius: 50%"></div>
+<svg aria-hidden="true" viewBox="0 0 160 24" preserveAspectRatio="none" shape-rendering="crispEdges" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 150px; display: block">
+<path fill="#160c22" d="M0 24V14h6v-2h6v-3h5v2h6v-4h6v3h4v-2h7v4h6v-6h4v3h5v5h6v-3h5v2h6v-5h4v-3h3V3h2v2h2V3h2v2h2V3h2v6h3v3h4v4h6v-3h6v2h5v-6h6v3h5v-2h7v5h6v-2h6v3h6v-2h5v4h6v14z"/>
+<path fill="#0b0710" d="M0 24v-6h8v-2h10v3h9v-4h8v3h12v-2h9v3h10v-3h8v2h12v-4h7v4h10v-2h9v3h10v-3h8v2h11v-3h10v9z"/>
+<rect x="77" y="7" width="1" height="1" fill="#ff9a3c"/><rect x="81" y="9" width="1" height="1" fill="#ff9a3c"/>
+</svg>
+
+<div id="inicio" style="position: relative; max-width: 900px; margin: 0 auto; padding-top: 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div aria-hidden="true" style="position: relative; width: 168px; height: 168px; display: flex; align-items: center; justify-content: center">
+<div class="onda" style="animation-delay: 0s"></div><div class="onda" style="animation-delay: -1.2s"></div><div class="onda" style="animation-delay: -2.4s"></div>
+<div class="p1" style="position: absolute; width: 118px; height: 118px; transform: rotate(45deg); border: 6px solid #a855f7; box-shadow: 0 0 0 6px #2a1440, 0 0 50px rgba(168,85,247,.6), inset 0 0 40px rgba(138,43,226,.6)"></div>
+<div class="p2" style="position: absolute; width: 70px; height: 70px; transform: rotate(45deg); border: 6px solid #6d28d9; background: #1a0b2e"></div>
+<div class="p3" style="position: absolute; width: 22px; height: 22px; transform: rotate(45deg); background: #e9d5ff; box-shadow: 0 0 24px #c084fc"></div>
+</div>
+<p style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 22px; letter-spacing: 6px; color: #c084fc">SMP dark fantasy · Java + Bedrock</p>
+<h1 class="titulo" style="margin: 0; font-family: 'Jacquard 24', serif; font-weight: 400; font-size: 150px; line-height: .9; letter-spacing: 3px; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">WEEKMINE</h1>
+<p style="margin: 0; max-width: 620px; font-size: 20px; color: #cfcbe0">Um SMP para todos, sem exclusão de plataforma. Um mundo medieval sombrio, feito para um grupo de amigos jogar junto no PC, no celular ou no console.</p>
+<a href="#" onclick="playNow();return false" style="margin-top: 10px; display: inline-block; padding: 18px 48px; font-family: 'Pixelify Sans', monospace; font-size: 30px; letter-spacing: 2px; color: #fff; text-decoration: none; background: #8A2BE2; border-radius: 0; clip-path: var(--px); box-shadow: 0 0 0 1px #a855f7, 0 12px 40px rgba(138,43,226,.5)">JOGAR AGORA</a><p style="margin:8px 0 0;font-family:'Pixelify Sans',monospace;color:#bdb9cc"><b id="verifiedCount" style="color:#c084fc">—</b> contas verificadas</p>
+<p style="margin: 0; font-size: 14px; color: #8f8c9c">Servidor privado: entrada só para convidados.</p>
+</div>
+</header>
+
+<main class="main" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 112px">
+
+<section id="sobre" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: start">
+<div>
+<p style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-size: 18px; letter-spacing: 4px; color: #a855f7">Sobre</p>
+<h2 class="h2" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 58px; line-height: 1.05; color: #f3e8ff">Vanilla no coração, sombrio na alma</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; color: #cfcbe0">
+<p style="margin: 0">O WeekMine mantém a essência do Minecraft vanilla e acrescenta um mundo novo, com terreno gerado pelo Terralith e pelo Terratonic, luz dinâmica e sons de ambiente dark fantasy.</p>
+<p style="margin: 0">Nada de pay-to-win: ninguém compra vantagem. Chat livre, responsabilidade de cada um e uma constituição que todos conhecem.</p>
+</div>
+</section>
+
+<section id="entrar" style="display: flex; flex-direction: column; gap: 32px">
+<div>
+<p style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-size: 18px; letter-spacing: 4px; color: #a855f7">Como entrar</p>
+<h2 class="h2" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 58px; line-height: 1.05; color: #f3e8ff">Escolha onde você joga</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="padding: 32px; background: #120e18; border: 1px solid #2a2236; border-radius: 0; clip-path: var(--px); display: flex; flex-direction: column; gap: 18px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" style="display: block; margin-bottom: 0"><rect x="2" y="0" width="6" height="1" fill="#c084fc"/><rect x="1" y="1" width="2" height="1" fill="#c084fc"/><rect x="7" y="1" width="2" height="1" fill="#c084fc"/><rect x="0" y="2" width="1" height="2" fill="#c084fc"/><rect x="9" y="2" width="1" height="2" fill="#c084fc"/><rect x="4" y="1" width="2" height="1" fill="#ff9a3c"/><rect x="4" y="2" width="2" height="2" fill="#c084fc"/><rect x="4" y="4" width="2" height="6" fill="#c084fc"/></svg><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 34px; color: #e8e8f0">Java · PC</h3>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: #cfcbe0">
+<li>Abra o Minecraft Launcher uma vez e feche.</li>
+<li>Baixe e rode o instalador WeekMine.</li>
+<li>Escolha o perfil Leve, Médio ou Ultra.</li>
+<li>No launcher, jogue pelo perfil "WeekMine".</li>
+</ol>
+<a href="#" onclick="openAccount();return false" style="align-self: flex-start; padding: 14px 24px; font-weight: 600; color: #fff; text-decoration: none; background: #8A2BE2; border-radius: 0; clip-path: var(--px)">Baixar instalador</a>
+<p style="margin: 0; font-size: 14px; color: #8f8c9c">O download aparece depois do login.</p>
+</div>
+<div style="padding: 32px; background: #120e18; border: 1px solid #2a2236; border-radius: 0; clip-path: var(--px); display: flex; flex-direction: column; gap: 18px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" style="display: block; margin-bottom: 0"><rect x="1" y="3" width="8" height="4" fill="#c084fc"/><rect x="0" y="4" width="1" height="3" fill="#c084fc"/><rect x="9" y="4" width="1" height="3" fill="#c084fc"/><rect x="2" y="4" width="1" height="2" fill="#ff9a3c"/><rect x="1" y="5" width="3" height="1" fill="#ff9a3c"/><rect x="6" y="4" width="1" height="1" fill="#ff9a3c"/><rect x="7" y="5" width="1" height="1" fill="#ff9a3c"/></svg><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 34px; color: #e8e8f0">Bedrock · celular, console, Windows</h3>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: #cfcbe0">
+<li>Abra o Minecraft e vá em Servidores.</li>
+<li>Adicione o endereço Em breve.</li>
+<li>Entre: os pacotes de recursos baixam sozinhos.</li>
+</ol>
+<p style="margin: 0; font-size: 14px; color: #8f8c9c">Nada para instalar antes.</p>
+</div>
+</div>
+</section>
+
+<section id="servidor" style="display: flex; flex-direction: column; gap: 32px">
+<div>
+<p style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-size: 18px; letter-spacing: 4px; color: #a855f7">Servidor</p>
+<h2 class="h2" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 58px; line-height: 1.05; color: #f3e8ff">O que te espera lá dentro</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="padding: 28px; border-top: 2px solid #8A2BE2; background: #0f0c14; border-radius: 0; clip-path: var(--px)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" style="display: block; margin-bottom: 14px"><rect x="4" y="0" width="2" height="1" fill="#c084fc"/><rect x="2" y="1" width="2" height="1" fill="#c084fc"/><rect x="6" y="1" width="2" height="1" fill="#c084fc"/><rect x="1" y="2" width="1" height="2" fill="#c084fc"/><rect x="8" y="2" width="1" height="2" fill="#c084fc"/><rect x="0" y="4" width="1" height="2" fill="#c084fc"/><rect x="9" y="4" width="1" height="2" fill="#c084fc"/><rect x="1" y="6" width="1" height="2" fill="#c084fc"/><rect x="8" y="6" width="1" height="2" fill="#c084fc"/><rect x="2" y="8" width="2" height="1" fill="#c084fc"/><rect x="6" y="8" width="2" height="1" fill="#c084fc"/><rect x="4" y="9" width="2" height="1" fill="#c084fc"/><rect x="4" y="4" width="2" height="2" fill="#ff9a3c"/></svg><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600; color: #e8e8f0">Crossplay de verdade</h3><p style="margin: 0; color: #a9a5b8">Java e Bedrock no mesmo mundo, ao mesmo tempo.</p></div>
+<div style="padding: 28px; border-top: 2px solid #8A2BE2; background: #0f0c14; border-radius: 0; clip-path: var(--px)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" style="display: block; margin-bottom: 14px"><rect x="4" y="0" width="2" height="1" fill="#c084fc"/><rect x="3" y="1" width="4" height="4" fill="#c084fc"/><rect x="4" y="2" width="2" height="2" fill="#ff9a3c"/><rect x="2" y="4" width="1" height="2" fill="#c084fc"/><rect x="7" y="4" width="1" height="2" fill="#c084fc"/><rect x="3" y="6" width="4" height="1" fill="#c084fc"/><rect x="4" y="7" width="2" height="2" fill="#c084fc"/><rect x="3" y="9" width="4" height="1" fill="#c084fc"/></svg><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600; color: #e8e8f0">Chat de voz</h3><p style="margin: 0; color: #a9a5b8">Simple Voice Chat por proximidade para quem joga no Java.</p></div>
+<div style="padding: 28px; border-top: 2px solid #8A2BE2; background: #0f0c14; border-radius: 0; clip-path: var(--px)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" style="display: block; margin-bottom: 14px"><rect x="4" y="1" width="2" height="1" fill="#ff9a3c"/><rect x="3" y="2" width="4" height="1" fill="#c084fc"/><rect x="2" y="4" width="2" height="1" fill="#c084fc"/><rect x="6" y="3" width="2" height="1" fill="#c084fc"/><rect x="1" y="5" width="8" height="1" fill="#c084fc"/><rect x="0" y="6" width="10" height="1" fill="#c084fc"/><rect x="0" y="7" width="10" height="3" fill="#c084fc"/><rect x="3" y="2" width="1" height="2" fill="#c084fc"/><rect x="5" y="4" width="2" height="1" fill="#ff9a3c"/></svg><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600; color: #e8e8f0">Mundo novo</h3><p style="margin: 0; color: #a9a5b8">Montanhas, vales e biomas gerados pelo Terralith e Terratonic.</p></div>
+<div style="padding: 28px; border-top: 2px solid #8A2BE2; background: #0f0c14; border-radius: 0; clip-path: var(--px)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" style="display: block; margin-bottom: 14px"><rect x="4" y="0" width="2" height="1" fill="#ff9a3c"/><rect x="3" y="1" width="4" height="2" fill="#ff9a3c"/><rect x="4" y="2" width="2" height="1" fill="#8a5a2e"/><rect x="4" y="3" width="2" height="7" fill="#8a5a2e"/></svg><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600; color: #e8e8f0">Luz dinâmica</h3><p style="margin: 0; color: #a9a5b8">Tochas na mão iluminam o caminho, em qualquer plataforma.</p></div>
+</div>
+</section>
+
+<section id="regras" class="cx" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; padding: 48px; background: #120e18; border: 1px solid #2a2236; border-radius: 0; clip-path: var(--px)">
+<div>
+<p style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-size: 18px; letter-spacing: 4px; color: #a855f7">Constituição</p>
+<h2 class="h2" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 52px; line-height: 1.05; color: #f3e8ff">As regras do reino</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; color: #cfcbe0">
+<p style="margin: 0">Antes de entrar, leia a constituição do WeekMine: o que vale no servidor e o que acontece quando alguém passa dos limites.</p>
+<a href="#" onclick="go('constituicao');return false" style="align-self: flex-start; padding: 14px 24px; font-weight: 600; color: #e8e8f0; text-decoration: none; border: 1px solid #4a3570; border-radius: 0; clip-path: var(--px)">Ler a constituição</a>
+</div>
+</section>
+
+
+</main>
+<footer style="border-top: 1px solid #1f1a28; padding: 28px 24px; text-align: center; font-size: 14px; color: #8f8c9c">WeekMine · servidor privado de Minecraft. Não afiliado à Mojang ou à Microsoft.</footer>
+</div>
+</section>
+<section id="constituicao" class="page">
+<div style="min-height: 100vh; background-color: #080808; background-image: radial-gradient(ellipse at 20% 10%, rgba(138,43,226,.14), transparent 45%), linear-gradient(rgba(168,85,247,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,.035) 1px, transparent 1px); background-size: auto, 16px 16px, 16px 16px; color: #e8e8f0; font-family: Outfit, system-ui, sans-serif; font-size: 17px; line-height: 1.65">
+
+<header style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<p style="margin: 0; font-family: 'Pixelify Sans', monospace; letter-spacing: 5px; color: #c084fc">Documento Oficial · Versão 1.1</p>
+<h1 class="titulo" style="margin: 0; font-family: 'Jacquard 24', serif; font-weight: 400; font-size: 96px; line-height: 1; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">Constituição</h1>
+<p style="margin: 0; max-width: 620px; color: #cfcbe0">Este documento estabelece as leis, direitos e deveres de todos os participantes do servidor WeekMine.</p>
+</header>
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<aside class="lado" style="flex: 1 1 200px; max-width: 220px; position: sticky; top: 24px; padding: 16px 8px; background: #0f0c14; border: 1px solid #2a2236; clip-path: var(--px); font-size: 15px">
+<p style="margin: 0 12px 8px; font-family: 'Pixelify Sans', monospace; font-size: 13px; letter-spacing: 3px; color: #8f8c9c">ÍNDICE</p>
+<a href="#" onclick="document.getElementById(\'preambulo\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">Preâmbulo</a><a href="#" onclick="document.getElementById(\'direitos\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">I · Direitos</a><a href="#" onclick="document.getElementById(\'deveres\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">II · Deveres</a><a href="#" onclick="document.getElementById(\'leis\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">III · Leis</a><a href="#" onclick="document.getElementById(\'punicoes\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">IV · Punições</a><a href="#" onclick="document.getElementById(\'staff\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">V · Staff</a><a href="#" onclick="document.getElementById(\'finais\').scrollIntoView({behavior:\'smooth\'});return false" style="display: block; padding: 8px 12px; color: #bdb9cc; text-decoration: none">Disposições finais</a>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 72px">
+<section id="preambulo">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Preâmbulo</p>
+<p style="margin: 0; font-size: 19px; color: #ddd8ec">O WeekMine é um servidor de Minecraft crossplay (Java e Bedrock) construído sobre os princípios de respeito, fair play e convivência saudável. Esta Constituição tem como objetivo garantir que todos os jogadores possam desfrutar de uma experiência justa e divertida — sem burocracia desnecessária e com foco no que realmente importa.</p>
+</section>
+<section id="direitos" style="display: flex; flex-direction: column; gap: 0">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Capítulo I</p>
+<h2 class="h2" style="margin: 0 0 20px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 40px; line-height: 1.1; color: #f3e8ff">Direitos dos jogadores</h2>
+<ul style="margin: 0; padding: 0; list-style: none"><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 1º</span><span>Todo jogador tem direito a jogar sem ser prejudicado por hacks, trapaças ou condutas desonestas.</span></li><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 2º</span><span>Todo jogador tem direito de formar ou integrar uma equipe.</span></li><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 3º</span><span>Todo jogador tem direito de reportar infrações à staff.</span></li><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 4º</span><span>Todo jogador responde apenas pelos seus próprios atos — membros inocentes de uma equipe não serão punidos pelo erro de outro.</span></li><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 5º</span><span>Todo jogador tem direito de apelar contra punições que considere injustas.</span></li></ul>
+</section>
+<section id="deveres" style="display: flex; flex-direction: column; gap: 0">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Capítulo II</p>
+<h2 class="h2" style="margin: 0 0 20px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 40px; line-height: 1.1; color: #f3e8ff">Deveres dos jogadores</h2>
+<ul style="margin: 0; padding: 0; list-style: none"><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 6º</span><span>Todo jogador deve jogar de forma honesta, sem uso de vantagens ilegítimas.</span></li><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 7º</span><span>Todo jogador deve conhecer as leis desta Constituição.</span></li><li style="display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1f1a28"><span style="font-family: 'Pixelify Sans', monospace; color: #c084fc">Artigo 8º</span><span>Todo jogador é responsável apenas pelas suas próprias ações dentro do servidor.</span></li></ul>
+</section>
+<section id="leis" style="display: flex; flex-direction: column; gap: 0">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Capítulo III</p>
+<h2 class="h2" style="margin: 0 0 20px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 40px; line-height: 1.1; color: #f3e8ff">Leis do servidor</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><p style="margin: 0 0 4px; font-family: 'Pixelify Sans', monospace; font-size: 14px; letter-spacing: 3px; color: #a855f7">Lei I</p><h3 style="margin: 0 0 10px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #e8e8f0">PvP</h3><p style="margin: 0; color: #cfcbe0">Durante a primeira semana após a abertura do servidor, o PvP entre jogadores é proibido. Este período existe para que todos possam se estabelecer em condições iguais. Após esse prazo, o PvP é livre exceto em zonas protegidas definidas pela staff.</p></article><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><p style="margin: 0 0 4px; font-family: 'Pixelify Sans', monospace; font-size: 14px; letter-spacing: 3px; color: #a855f7">Lei II</p><h3 style="margin: 0 0 10px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #e8e8f0">Roubo e Posse</h3><p style="margin: 0; color: #cfcbe0">Roubar itens de outro jogador sem que ele tenha tido chance de defender sua posse é considerado infração grave. O jogador acusado responde individualmente — sua equipe não será penalizada por isso. Raids e conflitos diretos entre jogadores presentes são considerados parte do jogo.</p></article><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><p style="margin: 0 0 4px; font-family: 'Pixelify Sans', monospace; font-size: 14px; letter-spacing: 3px; color: #a855f7">Lei III</p><h3 style="margin: 0 0 10px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #e8e8f0">Hacks e Cheats</h3><p style="margin: 0; color: #cfcbe0">O uso de qualquer modificação que conceda vantagem ilegítima — como aimbot, fly hack, speed hack, x-ray ou autoclicker — resulta em banimento permanente imediato. Não há negociação ou apelação para esse tipo de infração.</p></article><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><p style="margin: 0 0 4px; font-family: 'Pixelify Sans', monospace; font-size: 14px; letter-spacing: 3px; color: #a855f7">Lei IV</p><h3 style="margin: 0 0 10px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #e8e8f0">Conduta no Chat</h3><p style="margin: 0; color: #cfcbe0">O chat do servidor é um espaço livre. Xingamentos leves, brincadeiras e conversas mais pesadas entre jogadores não são punidas. O limite está em ataques direcionados com intenção clara de prejudicar, assédio persistente ou discurso de ódio — esses casos serão avaliados pela staff.</p></article><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><p style="margin: 0 0 4px; font-family: 'Pixelify Sans', monospace; font-size: 14px; letter-spacing: 3px; color: #a855f7">Lei V</p><h3 style="margin: 0 0 10px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #e8e8f0">Staff e Abuso de Poder</h3><p style="margin: 0; color: #cfcbe0">Membros da staff estão sujeitos às mesmas leis que os demais jogadores. O uso indevido de permissões administrativas para benefício próprio ou perseguição de jogadores é infração gravíssima e pode resultar em remoção do cargo e banimento.</p></article></div>
+</section>
+<section id="punicoes" style="display: flex; flex-direction: column; gap: 0">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Capítulo IV</p>
+<h2 class="h2" style="margin: 0 0 20px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 40px; line-height: 1.1; color: #f3e8ff">Sistema de punições</h2>
+<p style="margin: 0 0 20px; max-width: 760px; color: #cfcbe0">As punições são aplicadas de forma progressiva e individual. Cada jogador responde pelos seus próprios atos — nunca pelos de sua equipe. A staff tem autonomia para avaliar o contexto de cada situação.</p><div style="display: flex; flex-direction: column; gap: 12px"><article style="display: grid; grid-template-columns: 76px 1fr; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 0; background: #0d0a12; border-right: 1px solid #2a2236"><span style="font-family: 'Pixelify Sans', monospace; font-size: 12px; letter-spacing: 2px; color: #8f8c9c">GRAU</span><span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; line-height: 1; color: #8b7bb0">1</span><span aria-hidden="true" style="display: flex; gap: 2px"><span style="width: 6px; height: 6px; background: #8b7bb0"></span><span style="width: 6px; height: 6px; background: #2a2236"></span><span style="width: 6px; height: 6px; background: #2a2236"></span><span style="width: 6px; height: 6px; background: #2a2236"></span><span style="width: 6px; height: 6px; background: #2a2236"></span></span></div>
+<div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 22px; color: #8b7bb0">Advertência</h3><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Aplicado em:</strong> Primeira infração leve ou comportamento inadequado sem má intenção clara.</p><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Consequência:</strong> Aviso informal da staff. Nenhuma punição aplicada — apenas orientação.</p></div>
+</article><article style="display: grid; grid-template-columns: 76px 1fr; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 0; background: #0d0a12; border-right: 1px solid #2a2236"><span style="font-family: 'Pixelify Sans', monospace; font-size: 12px; letter-spacing: 2px; color: #8f8c9c">GRAU</span><span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; line-height: 1; color: #a855f7">2</span><span aria-hidden="true" style="display: flex; gap: 2px"><span style="width: 6px; height: 6px; background: #a855f7"></span><span style="width: 6px; height: 6px; background: #a855f7"></span><span style="width: 6px; height: 6px; background: #2a2236"></span><span style="width: 6px; height: 6px; background: #2a2236"></span><span style="width: 6px; height: 6px; background: #2a2236"></span></span></div>
+<div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 22px; color: #a855f7">Mute Temporário</h3><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Aplicado em:</strong> Assédio persistente no chat, spam excessivo ou comportamento que atrapalhe outros jogadores de forma intencional.</p><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Consequência:</strong> Silenciamento temporário de 30 minutos a 6 horas. O jogador continua no servidor normalmente.</p></div>
+</article><article style="display: grid; grid-template-columns: 76px 1fr; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 0; background: #0d0a12; border-right: 1px solid #2a2236"><span style="font-family: 'Pixelify Sans', monospace; font-size: 12px; letter-spacing: 2px; color: #8f8c9c">GRAU</span><span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; line-height: 1; color: #d0599a">3</span><span aria-hidden="true" style="display: flex; gap: 2px"><span style="width: 6px; height: 6px; background: #d0599a"></span><span style="width: 6px; height: 6px; background: #d0599a"></span><span style="width: 6px; height: 6px; background: #d0599a"></span><span style="width: 6px; height: 6px; background: #2a2236"></span><span style="width: 6px; height: 6px; background: #2a2236"></span></span></div>
+<div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 22px; color: #d0599a">Kick</h3><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Aplicado em:</strong> Infrações moderadas, reincidência de Grau 2 ou comportamento que prejudique a experiência de outros jogadores.</p><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Consequência:</strong> Expulsão imediata do servidor. O jogador pode reconectar na hora.</p></div>
+</article><article style="display: grid; grid-template-columns: 76px 1fr; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 0; background: #0d0a12; border-right: 1px solid #2a2236"><span style="font-family: 'Pixelify Sans', monospace; font-size: 12px; letter-spacing: 2px; color: #8f8c9c">GRAU</span><span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; line-height: 1; color: #ff7a3c">4</span><span aria-hidden="true" style="display: flex; gap: 2px"><span style="width: 6px; height: 6px; background: #ff7a3c"></span><span style="width: 6px; height: 6px; background: #ff7a3c"></span><span style="width: 6px; height: 6px; background: #ff7a3c"></span><span style="width: 6px; height: 6px; background: #ff7a3c"></span><span style="width: 6px; height: 6px; background: #2a2236"></span></span></div>
+<div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 22px; color: #ff7a3c">Suspensão Temporária</h3><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Aplicado em:</strong> Infrações graves como roubo com premeditação, assédio grave ou reincidência de Grau 3.</p><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Consequência:</strong> Suspensão de 1 a 7 dias, conforme avaliação da staff.</p></div>
+</article><article style="display: grid; grid-template-columns: 76px 1fr; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 0; background: #0d0a12; border-right: 1px solid #2a2236"><span style="font-family: 'Pixelify Sans', monospace; font-size: 12px; letter-spacing: 2px; color: #8f8c9c">GRAU</span><span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; line-height: 1; color: #ff4d4d">5</span><span aria-hidden="true" style="display: flex; gap: 2px"><span style="width: 6px; height: 6px; background: #ff4d4d"></span><span style="width: 6px; height: 6px; background: #ff4d4d"></span><span style="width: 6px; height: 6px; background: #ff4d4d"></span><span style="width: 6px; height: 6px; background: #ff4d4d"></span><span style="width: 6px; height: 6px; background: #ff4d4d"></span></span></div>
+<div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 22px; color: #ff4d4d">Banimento Permanente</h3><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Aplicado em:</strong> Uso de hacks/cheats, ameaças reais a outros jogadores, reincidência extrema ou conduta que coloque em risco a integridade do servidor.</p><p style="margin: 0; color: #cfcbe0"><strong style="color: #e8e8f0; font-weight: 600">Consequência:</strong> Banimento permanente do servidor e Discord. No caso de hacks, aplicado imediatamente sem etapas anteriores.</p></div>
+</article></div>
+</section>
+<section id="staff" style="display: flex; flex-direction: column; gap: 0">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Capítulo V</p>
+<h2 class="h2" style="margin: 0 0 20px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 40px; line-height: 1.1; color: #f3e8ff">Hierarquia da staff</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px"><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><h3 style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #c084fc">Administrador</h3><p style="margin: 0; color: #cfcbe0">Autoridade máxima. Responsável pelas decisões finais e pela manutenção do servidor.</p></article><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><h3 style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #a855f7">Moderador</h3><p style="margin: 0; color: #cfcbe0">Fiscaliza as leis no dia a dia e aplica punições conforme necessário.</p></article><article style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px)"><h3 style="margin: 0 0 8px; font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: 24px; color: #8b7bb0">Helper</h3><p style="margin: 0; color: #cfcbe0">Auxilia jogadores novos e reporta situações à moderação.</p></article></div>
+</section>
+<section id="finais" style="padding: 28px; background: #120e18; border: 1px solid #2a2236; clip-path: var(--px); padding: 36px">
+<p style="margin: 0 0 6px; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 4px; color: #a855f7">Disposições finais</p>
+<p style="margin: 0 0 12px; color: #cfcbe0">Esta Constituição pode ser alterada pela administração mediante comunicado oficial no Discord. Alterações entram em vigor 48 horas após o anúncio.</p>
+<p style="margin: 0 0 12px; font-style: italic; color: #bdb9cc">O desconhecimento das leis não isenta o jogador de cumpri-las.</p>
+<p style="margin: 0 0 24px; font-weight: 600; color: #f3e8ff">Ao entrar no WeekMine, o jogador declara estar ciente e de acordo com esta Constituição.</p>
+<p style="margin: 0; text-align: center; font-family: 'Pixelify Sans', monospace; color: #c084fc">— Administração do WeekMine —</p>
+<p style="margin: 0; text-align: center; font-size: 14px; color: #8f8c9c">weekmine-beta.vercel.app</p>
+</section>
+</main>
+</div>
+
+</div>
 </section>
 
 <section id="account" class="page">
@@ -1079,5 +1284,9 @@ showLogin();
 updateAuthNav();
 restoreSession();
 loadVerifiedCount();
+</script>
+
+<script>
+(function(){const el=document.getElementById('pts');if(!el)return;for(let i=0;i<36;i++){const r=n=>((Math.sin(i*12.9898+n*78.233)*43758.5453)%1+1)%1;const b=r(1)<.2,t=3+Math.round(r(2)*3);const d=document.createElement('span');d.className='pt';d.style.cssText=`left:${(r(3)*100).toFixed(1)}%;width:${t}px;height:${t}px;background:${b?'#ff9a3c':'#c084fc'};animation-duration:${(7+r(4)*9).toFixed(1)}s;animation-delay:-${(r(5)*14).toFixed(1)}s;box-shadow:0 0 8px ${b?'#ff7a1a':'#a855f7'}`;el.appendChild(d)}})();
 </script>
 </body></html>
