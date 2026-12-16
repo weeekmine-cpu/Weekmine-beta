@@ -70,7 +70,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 .statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #2a2236;padding:10px 12px}
 .effect{margin:5px 0;color:#bdb9cc}
 .note{padding:12px 14px;background:#140d20;border:1px dashed #4a3570;color:#cfcbe0}
-@media(max-width:680px){body>header{padding:8px 12px;gap:4px}body>header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}body>header nav>button{padding:8px 10px;white-space:nowrap;font-size:14px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:26px}}
+@media(max-width:680px){#accountNavButton,#userMenuWrap{order:-1}.titulo{font-size:52px!important;letter-spacing:3px!important}body>header{padding:8px 12px;gap:4px}body>header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}body>header nav>button{padding:8px 10px;white-space:nowrap;font-size:14px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:26px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -82,7 +82,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
     <button onclick="go('constituicao')">Constituição</button>
     <button onclick="go('mods')">Mods & Recursos</button>
     <button onclick="go('tutorialIndex')">Tutoriais</button>
-    <button id="accountNavButton" onclick="openAccount()">Conta</button>
+    <button id="accountNavButton" onclick="openAccount()" aria-label="Conta" title="Conta" style="display:flex;align-items:center;padding:8px 10px"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="1" width="4" height="4"/><rect x="1" y="6" width="8" height="3"/><rect x="2" y="5" width="6" height="1"/></svg></button>
     <div id="userMenuWrap" style="display:none;position:relative">
       <button id="avatarButton" onclick="toggleUserMenu()" title="Conta">
         <img id="navAvatar" alt="Avatar" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;object-fit:cover">
@@ -122,7 +122,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 <div class="p3" style="position: absolute; width: 22px; height: 22px; transform: rotate(45deg); background: #e9d5ff; box-shadow: 0 0 24px #c084fc"></div>
 </div>
 <p style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 22px; letter-spacing: 6px; color: #c084fc">SMP dark fantasy · Java + Bedrock</p>
-<h1 class="titulo" style="margin: 0; font-family: 'Jacquard 24', serif; font-weight: 400; font-size: 150px; line-height: .9; letter-spacing: 3px; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">WEEKMINE</h1>
+<h1 class="titulo" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 128px; line-height: .95; letter-spacing: 6px; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">WEEKMINE</h1>
 <p style="margin: 0; max-width: 620px; font-size: 20px; color: #cfcbe0">Um SMP para todos, sem exclusão de plataforma. Um mundo medieval sombrio, feito para um grupo de amigos jogar junto no PC, no celular ou no console.</p>
 <a href="#" onclick="playNow();return false" style="margin-top: 10px; display: inline-block; padding: 18px 48px; font-family: 'Pixelify Sans', monospace; font-size: 30px; letter-spacing: 2px; color: #fff; text-decoration: none; background: #8A2BE2; border-radius: 0; clip-path: var(--px); box-shadow: 0 0 0 1px #a855f7, 0 12px 40px rgba(138,43,226,.5)">JOGAR AGORA</a><p style="margin:8px 0 0;font-family:'Pixelify Sans',monospace;color:#bdb9cc"><b id="verifiedCount" style="color:#c084fc">—</b> contas verificadas</p>
 <p style="margin: 0; font-size: 14px; color: #8f8c9c">Servidor privado: entrada só para convidados.</p>
