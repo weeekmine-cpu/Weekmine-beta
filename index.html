@@ -1059,6 +1059,12 @@ async function enterRegister(){
    showAuthMessage('Não foi possível criar a conta: '+error.message, true);
    return;
  }
+ if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+   showAuthMessage('Este e-mail já tem uma conta no WeekMine. Faça login com ele.', true);
+   toggleAuth(true);
+   document.getElementById('loginEmail').value=enteredEmail;
+   return;
+ }
 
  email=enteredEmail;
  username=enteredUsername;
@@ -1251,6 +1257,11 @@ async function sendEmail(){
  if(!target){
    document.getElementById('emailStatus').textContent='Informe um e-mail válido.';
    return;
+ }
+ const { data: atual } = await supabaseClient.auth.getUser();
+ if(atual?.user?.email_confirmed_at){
+   document.getElementById('emailStatus').textContent='✓ Seu e-mail já está confirmado. Não é preciso reenviar.';
+   return verifyEmail();
  }
  const { error } = await supabaseClient.auth.resend({
    type:'signup',
