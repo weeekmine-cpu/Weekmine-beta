@@ -70,7 +70,20 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 .statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #2a2236;padding:10px 12px}
 .effect{margin:5px 0;color:#bdb9cc}
 .note{padding:12px 14px;background:#140d20;border:1px dashed #4a3570;color:#cfcbe0}
-@media(max-width:680px){#accountNavButton,#userMenuWrap{order:-1}.titulo{font-size:52px!important;letter-spacing:3px!important}body>header{padding:8px 12px;gap:4px}body>header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}body>header nav>button{padding:8px 10px;white-space:nowrap;font-size:14px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:22px}}
+@media(max-width:680px){.titulo{font-size:52px!important;letter-spacing:3px!important}body>header{padding:8px 12px;gap:4px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:22px}}
+
+.links{display:flex;gap:6px;align-items:center}
+.links>button{border-color:transparent;background:transparent;color:#cfcbe0}
+.links>button:hover{background:#1c1428}
+#menuBtn{display:none;padding:8px 10px}
+#userMenu{background:#120e18!important}
+@media(max-width:760px){
+ body>header{flex-wrap:nowrap}
+ #menuBtn{display:flex;align-items:center}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 12px 14px;background:rgba(10,8,14,.97);border-bottom:1px solid #2a2236}
+ .menu-aberto .links{display:flex}
+ .links>button{text-align:left;padding:14px 12px;font-size:16px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -78,10 +91,13 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 <header>
   <a class="brand" onclick="go('home')">WEEKMINE</a>
   <nav>
+    <button id="menuBtn" onclick="document.body.classList.toggle('menu-aberto')" aria-label="Menu" title="Menu"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="8" height="1.4"/><rect x="1" y="4.3" width="8" height="1.4"/><rect x="1" y="6.6" width="8" height="1.4"/></svg></button>
+    <div class="links" onclick="document.body.classList.remove('menu-aberto')">
     <button onclick="go('home')">Início</button>
     <button onclick="go('constituicao')">Constituição</button>
     <button onclick="go('mods')">Mods & Recursos</button>
     <button onclick="go('tutorialIndex')">Tutoriais</button>
+    </div>
     <button id="accountNavButton" onclick="openAccount()" aria-label="Conta" title="Conta" style="display:flex;align-items:center;padding:8px 10px"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="1" width="4" height="4"/><rect x="1" y="6" width="8" height="3"/><rect x="2" y="5" width="6" height="1"/></svg></button>
     <div id="userMenuWrap" style="display:none;position:relative">
       <button id="avatarButton" onclick="toggleUserMenu()" title="Conta">
@@ -124,7 +140,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 <p style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 22px; letter-spacing: 6px; color: #c084fc">SMP dark fantasy · Java + Bedrock</p>
 <h1 class="titulo" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 128px; line-height: .95; letter-spacing: 6px; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">WEEKMINE</h1>
 <p style="margin: 0; max-width: 620px; font-size: 20px; color: #cfcbe0">Um SMP para todos, sem exclusão de plataforma. Um mundo medieval sombrio, feito para um grupo de amigos jogar junto no PC, no celular ou no console.</p>
-<a href="#" onclick="playNow();return false" style="margin-top: 10px; display: inline-block; padding: 18px 48px; font-family: 'Pixelify Sans', monospace; font-size: 30px; letter-spacing: 2px; color: #fff; text-decoration: none; background: #8A2BE2; border-radius: 0; clip-path: var(--px); box-shadow: 0 0 0 1px #a855f7, 0 12px 40px rgba(138,43,226,.5)">JOGAR AGORA</a><p style="margin:8px 0 0;font-family:'Pixelify Sans',monospace;color:#bdb9cc"><b id="verifiedCount" style="color:#c084fc">—</b> contas verificadas</p>
+<a href="#" onclick="playNow();return false" style="margin-top: 10px; display: inline-block; padding: 18px 48px; font-family: 'Pixelify Sans', monospace; font-size: 30px; letter-spacing: 2px; color: #fff; text-decoration: none; background: #8A2BE2; border-radius: 0; clip-path: var(--px); box-shadow: 0 0 0 1px #a855f7, 0 12px 40px rgba(138,43,226,.5)">JOGAR AGORA</a>
 <p style="margin: 0; font-size: 14px; color: #8f8c9c">Servidor privado: entrada só para convidados.</p>
 </div>
 </header>
@@ -341,7 +357,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 
   <div class="box">
     <h2>Segurança</h2>
-    <button onclick="alert('Wireframe: aqui ficará o fluxo de alteração de senha.')">Alterar senha</button>
+    <button onclick="trocarSenha()">Enviar e-mail para trocar a senha</button><p id="senhaStatus" class="muted"></p>
   </div>
 </section>
 
@@ -406,7 +422,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
   <p>Plataforma: <b id="installPlatform">—</b></p>
   <p id="installMethod"></p>
   <div id="presetSummary"></div>
-  <button onclick="simulateInstall()">Simular instalação/importação</button>
+  <button onclick="simulateInstall()">Já instalei, continuar</button>
   <p id="installStatus">Aguardando.</p>
 </div>
 </section>
@@ -427,7 +443,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
   <p>O contador público só considera contas verificadas.</p>
   <p>O convite do Discord só é entregue após a confirmação.</p>
   <button onclick="sendEmail()">Enviar/Reenviar verificação</button>
-  <button onclick="verifyEmail()">Simular confirmação</button>
+  <button onclick="verifyEmail()">Já confirmei</button>
   <p id="emailStatus">Aguardando confirmação.</p>
 </div>
 </section>
@@ -569,6 +585,7 @@ let currentUser = null;
 
 
 async function loadVerifiedCount(){
+ if(!document.getElementById('verifiedCount')) return;
  const { data, error } = await supabaseClient
    .from('site_stats')
    .select('verified_accounts')
@@ -703,6 +720,15 @@ async function restoreSession(){
 }
 
 supabaseClient.auth.onAuthStateChange((event, session)=>{
+ if(event==='PASSWORD_RECOVERY'){
+   setTimeout(async()=>{
+     const nova=prompt('Digite sua nova senha (mínimo 6 caracteres):');
+     if(nova && nova.length>=6){
+       const { error } = await supabaseClient.auth.updateUser({ password: nova });
+       alert(error ? 'Não foi possível trocar a senha: '+error.message : 'Senha alterada com sucesso.');
+     }
+   },300);
+ }
  if(session?.user){
    currentUser=session.user;
    loggedIn=true;
@@ -1259,6 +1285,11 @@ function sodiumTutorial(){
 }
 function backFromTutorial(){go(tutorialReturnPage);if(tutorialReturnAnchor)setTimeout(()=>document.getElementById(tutorialReturnAnchor)?.scrollIntoView({block:'center'}),50)}
 function markTutorialDone(){document.getElementById('tutorialDone').textContent='✓ Marcado como concluído neste protótipo.'}
+async function trocarSenha(){
+ const st=document.getElementById('senhaStatus');
+ const { error } = await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:'https://weekmine-beta.vercel.app/'});
+ st.textContent=error?'Não foi possível enviar: '+error.message:'Enviamos um link para '+email+'. Abra-o para criar a nova senha.';
+}
 async function sendEmail(){
  const target=email || document.getElementById('loginEmail').value.trim();
  if(!target){
