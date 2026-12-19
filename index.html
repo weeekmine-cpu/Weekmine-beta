@@ -45,7 +45,7 @@ body>header nav>button:hover{background:#1c1428}
 main{max-width:920px;margin:auto;padding:40px 18px 80px}
 main:has(#home.active),main:has(#constituicao.active){max-width:none;padding:0}
 .page{display:none}.page.active{display:block}
-h1{font-family:'Jacquard 24',serif;font-weight:400;font-size:64px;line-height:1.05;color:#f3e8ff;margin:0 0 20px;text-shadow:0 0 30px rgba(138,43,226,.5)}
+h1{font-family:'Pixelify Sans',monospace;font-weight:600;font-size:52px;line-height:1.05;color:#f3e8ff;margin:0 0 20px;text-shadow:0 0 30px rgba(138,43,226,.5)}
 h2,h3{font-family:'Pixelify Sans',monospace;font-weight:400;color:#f3e8ff}
 a{color:#c084fc}
 .box,.mod,.preset,.choice{background:#120e18;border:1px solid #2a2236;padding:22px;margin:14px 0;clip-path:var(--px)}
@@ -70,7 +70,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 .statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #2a2236;padding:10px 12px}
 .effect{margin:5px 0;color:#bdb9cc}
 .note{padding:12px 14px;background:#140d20;border:1px dashed #4a3570;color:#cfcbe0}
-@media(max-width:680px){.titulo{font-size:52px!important;letter-spacing:3px!important}body>header{padding:8px 12px;gap:4px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:22px}}
+@media(max-width:680px){h1{font-size:36px!important}.titulo{font-size:52px!important;letter-spacing:3px!important}body>header{padding:8px 12px;gap:4px}.grid,.grid2{grid-template-columns:1fr}h1{font-size:46px}.brand{font-size:22px}}
 
 .links{display:flex;gap:6px;align-items:center}
 .links>button{border-color:transparent;background:transparent;color:#cfcbe0}
@@ -221,7 +221,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 
 <header style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
 <p style="margin: 0; font-family: 'Pixelify Sans', monospace; letter-spacing: 5px; color: #c084fc">Documento Oficial · Versão 1.1</p>
-<h1 class="titulo" style="margin: 0; font-family: 'Jacquard 24', serif; font-weight: 400; font-size: 96px; line-height: 1; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">Constituição</h1>
+<h1 class="titulo" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 80px; line-height: 1; color: #f3e8ff; text-shadow: 0 0 40px rgba(138,43,226,.7)">Constituição</h1>
 <p style="margin: 0; max-width: 620px; color: #cfcbe0">Este documento estabelece as leis, direitos e deveres de todos os participantes do servidor WeekMine.</p>
 </header>
 <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
@@ -440,7 +440,6 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 <h1>Verifique seu e-mail</h1>
 <div class="box">
   <p>Endereço da conta: <b id="verifyEmail">usuario@email.com</b></p>
-  <p>O contador público só considera contas verificadas.</p>
   <p>O convite do Discord só é entregue após a confirmação.</p>
   <button onclick="sendEmail()">Enviar/Reenviar verificação</button>
   <button onclick="verifyEmail()">Já confirmei</button>
