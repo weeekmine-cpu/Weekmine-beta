@@ -1,0 +1,242 @@
+[
+  {
+    "Id": "sodium",
+    "Url": "https://cdn.modrinth.com/data/AANobbMI/versions/YDluZZCl/sodium-fabric-0.8.15%2Bmc1.21.11.jar",
+    "Sha256": "EBACDDDFC49336BFCEEA2CE09B8993A4D35708B0D3A1ACD409D2FC2D44070026",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "lithium",
+    "Url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Ow7wA0kG/lithium-fabric-0.21.4%2Bmc1.21.11.jar",
+    "Sha256": "5135C41DA5B43CBDCB29424BDE65195143AC4084E23834C8EAC065942201C78B",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "ferrite-core",
+    "Url": "https://cdn.modrinth.com/data/uXXizFIs/versions/Ii0gP3D8/ferritecore-8.2.0-fabric.jar",
+    "Sha256": "F76BD760CBF48280CC7C43180F5089A46235FA24D934A8ACF3DA04A664C2C715",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "modernfix-mvus",
+    "Url": "https://cdn.modrinth.com/data/TjSm1wrD/versions/QrRIY2rV/modernfix-5.26.3-build.2.jar",
+    "Sha256": "E0AAF2E8CD692BB730A95BF3C8EDCD47E12CE289D601BF1B5B2780E451B208D4",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "logical-zoom",
+    "Url": "https://cdn.modrinth.com/data/8bOImuGU/versions/BZnk4yTe/logical_zoom-0.0.34.jar",
+    "Sha256": "D001206D97E307A55CF9EEF40793C2854CB1D749EE23A6E7BF89DCF04046C450",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [
+      "fabric-api"
+    ],
+    "Conflita": []
+  },
+  {
+    "Id": "fabric-api",
+    "Url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/aBAd8A8F/fabric-api-0.141.7%2B1.21.11.jar",
+    "Sha256": "63BCF20CF433FD6EADE427BE0303827B0B84C2BC48669A40037276C5E339C6BE",
+    "Destino": "mods",
+    "Perfis": [],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "lambdynamiclights",
+    "Url": "https://cdn.modrinth.com/data/yBW8D80W/versions/5Tp7kdU0/lambdynamiclights-4.9.1%2B1.21.11.jar",
+    "Sha256": "99BCFBB13CBD7C98EC9574C2959A1C6A145AAC26EFED54BCB32EBF08ABF9282C",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [
+      "fabric-api"
+    ],
+    "Conflita": [
+      "ryoamiclights",
+      "sodium-dynamic-lights"
+    ]
+  },
+  {
+    "Id": "simple-voice-chat",
+    "Url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/CN53keBo/voicechat-fabric-1.21.11-2.6.22.jar",
+    "Sha256": "CB23BFDFB809671288B6D9F9AC3FF5842CD02E1397DD0040BE260A73D4E32C62",
+    "Destino": "mods",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "aesthetic-sounds",
+    "Url": "https://cdn.modrinth.com/data/TzoqhPRg/versions/NfhbVBM8/Aesthetic%20Sounds%20v1%20.zip",
+    "Sha256": "D324BD5477264B432950AD2FCEF08C2228879F450F2C3E5EF82C5298FC6A9762",
+    "Destino": "resourcepacks",
+    "Perfis": [
+      "leve",
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "entityculling",
+    "Url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/TEVSrwME/entityculling-fabric-1.12.3-mc1.21.11.jar",
+    "Sha256": "4EABF489A07DFDA1CB932C755CF9DB4E6A6C71B030E2EBC33E4BA359FE96BDB3",
+    "Destino": "mods",
+    "Perfis": [
+      "leve"
+    ],
+    "Depende": [
+      "fabric-api"
+    ],
+    "Conflita": []
+  },
+  {
+    "Id": "immediatelyfast",
+    "Url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/4EwhsTu7/ImmediatelyFast-Fabric-1.14.3%2B1.21.11.jar",
+    "Sha256": "C6E939744ED80345A1A70C351C481B8832D33970D6574B8D444DFE750ABC2A86",
+    "Destino": "mods",
+    "Perfis": [
+      "leve"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "c2me-fabric",
+    "Url": "https://cdn.modrinth.com/data/VSNURh3q/versions/olrVZpJd/c2me-fabric-mc1.21.11-0.3.6.0.0.jar",
+    "Sha256": "0F058D35605FCCCDF197E5A90774034AE6ECDF273F34C315DDCD48F50631DDFF",
+    "Destino": "mods",
+    "Perfis": [
+      "leve"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "fresh-animations",
+    "Url": "https://cdn.modrinth.com/data/50dA9Sha/versions/HC1XRKGD/FreshAnimations_v1.11.2_1.20%2B.zip",
+    "Sha256": "3A36E09638AA72F3B6E36FCFBCB4F9A3BA31A03B09E777466034BF75827C157E",
+    "Destino": "resourcepacks",
+    "Perfis": [
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "entity-model-features",
+    "Url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/GkOTuKXP/entity_model_features-3.3.16-1.21.11-fabric.jar",
+    "Sha256": "04BD6B346FE24F23A09E37AF246A0FA1A02A3D553609B980BDAD9E943271BA46",
+    "Destino": "mods",
+    "Perfis": [
+      "medio",
+      "ultra"
+    ],
+    "Depende": [
+      "entitytexturefeatures"
+    ],
+    "Conflita": []
+  },
+  {
+    "Id": "entitytexturefeatures",
+    "Url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/H0iZ5f6d/entity_texture_features-7.2.9-1.21.11-fabric.jar",
+    "Sha256": "B5DD1164FAC8B1329CC8C7F8A0754A4AD8720B280405FF16BD8045A4CDD045E7",
+    "Destino": "mods",
+    "Perfis": [],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "continuity",
+    "Url": "https://cdn.modrinth.com/data/1IjD5062/versions/mX1iknM1/continuity-3.0.1-beta.1%2B1.21.11.jar",
+    "Sha256": "1D4D4E86FB20BD0B078FCC518F4641D21985CC8BFAEFA6DD49CFA1BEFF52AC83",
+    "Destino": "mods",
+    "Perfis": [
+      "medio",
+      "ultra"
+    ],
+    "Depende": [
+      "fabric-api"
+    ],
+    "Conflita": []
+  },
+  {
+    "Id": "distanthorizons",
+    "Url": "https://cdn.modrinth.com/data/uCdwusMi/versions/nJU5El3j/DistantHorizons-3.4.1-1.21.11-fabric-neoforge.jar",
+    "Sha256": "8318E5629C7B2AA904B13FE1668899AF53DE8AEE2D96E761BB2648994DB1BFBC",
+    "Destino": "mods",
+    "Perfis": [
+      "medio",
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  },
+  {
+    "Id": "iris",
+    "Url": "https://cdn.modrinth.com/data/YL57xq9U/versions/ka9PDlsN/iris-fabric-1.10.8%2Bmc1.21.11.jar",
+    "Sha256": "5B6B5124C74407FFE4945F8DA61491731CBF697F0BBA4B14257E0FF977DAC087",
+    "Destino": "mods",
+    "Perfis": [
+      "ultra"
+    ],
+    "Depende": [
+      "sodium"
+    ],
+    "Conflita": []
+  },
+  {
+    "Id": "complementary-reimagined",
+    "Url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+    "Sha256": "F40440916515CE17CE51F86A974B3FCBF40B29A776138AB2D31D3A2A6CC5A928",
+    "Destino": "shaderpacks",
+    "Perfis": [
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
+  }
+]
