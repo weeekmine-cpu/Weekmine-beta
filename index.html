@@ -84,6 +84,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
  .menu-aberto .links{display:flex}
  .links>button{text-align:left;padding:14px 12px;font-size:16px}
 }
+.steps a.etapa{color:#cfcbe0;text-decoration:underline;text-decoration-color:#4a3570;text-underline-offset:3px}.steps a.etapa:hover{color:#c084fc}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -807,9 +808,11 @@ const tutorialData={
  }
 };
 
-function go(id){
+function go(id,fromHistory){
+ const atual=document.querySelector('.page.active')?.id;
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+ if(!fromHistory && atual!==id) history.pushState({page:id},'','#'+id);
  if(['analyze','profiles','platform','install','required','verify','final'].includes(id)){
    flowStage=id;
    persistProgress();
@@ -1342,5 +1345,22 @@ loadVerifiedCount();
 
 <script>
 (function(){const el=document.getElementById('pts');if(!el)return;for(let i=0;i<36;i++){const r=n=>((Math.sin(i*12.9898+n*78.233)*43758.5453)%1+1)%1;const b=r(1)<.2,t=3+Math.round(r(2)*3);const d=document.createElement('span');d.className='pt';d.style.cssText=`left:${(r(3)*100).toFixed(1)}%;width:${t}px;height:${t}px;background:${b?'#ff9a3c':'#c084fc'};animation-duration:${(7+r(4)*9).toFixed(1)}s;animation-delay:-${(r(5)*14).toFixed(1)}s;box-shadow:0 0 8px ${b?'#ff7a1a':'#a855f7'}`;el.appendChild(d)}})();
+</script>
+
+<script>
+// Voltar do navegador/mouse percorre as páginas do site
+history.replaceState({page:document.querySelector('.page.active')?.id||'home'},'',location.pathname);
+window.addEventListener('popstate',e=>{const p=e.state&&e.state.page; if(p&&document.getElementById(p)) go(p,true); else go('home',true);});
+// Barra de etapas clicável: volta para etapas anteriores
+const ETAPAS=[['Conta','account'],['Análise','analyze'],['Edição','platform'],['Perfil','profiles'],['Instalação','install'],['Configurações','required'],['E-mail','verify']];
+document.querySelectorAll('.steps').forEach(bar=>{
+  const atual=ETAPAS.findIndex(([n])=>bar.querySelector('b')?.textContent.trim()===n);
+  bar.innerHTML=ETAPAS.map(([n,id],i)=>{
+    if(i===atual) return '<b>'+n+'</b>';
+    if(i<atual) return '<a href="#" class="etapa" data-id="'+id+'">'+n+'</a>';
+    return '<span>'+n+'</span>';
+  }).join(' → ');
+  bar.querySelectorAll('a.etapa').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault(); a.dataset.id==='account'?openAccount():go(a.dataset.id);}));
+});
 </script>
 </body></html>
