@@ -500,6 +500,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
   <button onclick="openTutorial('tVoiceBedrock','mods','mod-voice-bedrock')">Entender como funciona</button>
 </div>
 
+<!-- Actions & Stuff desativado por enquanto:
 <div id="mod-actions" class="mod ready">
   <h3>Actions & Stuff</h3>
   <span class="tag">Médio</span><span class="tag">Ultra</span><span class="tag">Instalação automática</span>
@@ -507,6 +508,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
   <p class="muted">Nenhuma configuração manual é necessária em condições normais.</p>
   <button onclick="showBedrockTroubleshooting()">Problemas com a instalação</button>
 </div>
+-->
 
 <h2>3. Conteúdo do mundo</h2>
 <div class="mod ready"><h3>Terratonic / Terralith</h3><span class="tag">Mundo</span><p>Geração e formação do terreno.</p></div>
@@ -530,13 +532,15 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
   <p>Reabra o Minecraft e verifique se o pacote foi importado. Se necessário, repita a instalação do perfil pelo site.</p>
 </div>
 
+<!-- desativado por enquanto:
 <div class="box">
   <h2>3. Actions & Stuff não está ativo</h2>
   <p>O WeekMine tenta preparar o pacote automaticamente. Se ele não aparecer ativo, abra os recursos do Bedrock e confirme se o pacote foi importado antes de tentar novamente.</p>
 </div>
+-->
 
 <div class="box">
-  <h2>4. Ainda não funcionou</h2>
+  <h2>3. Ainda não funcionou</h2>
   <p>Volte ao instalador e repita somente a etapa Bedrock. Na versão final, esta área também poderá gerar um relatório simples para o suporte.</p>
 </div>
 </section>
@@ -1220,16 +1224,17 @@ function buildRequired(){
  if(targets.includes('bedrock')){
   h+='<h2>Bedrock</h2>';
   h+=infoReq('SimpleVoice-Geyser','tVoiceBedrock','Opcional, recomendado para maior imersão.');
-  if(profile==='medio'||profile==='ultra')h+='<div class="box ready"><b>Actions & Stuff</b><p>✓ Instalado/importado automaticamente pelo WeekMine. Nenhuma configuração manual necessária.</p><button onclick="showBedrockTroubleshooting()">Problemas com a instalação</button></div>';
+  // Actions & Stuff desativado por enquanto
+ // if(profile==='medio'||profile==='ultra')h+='<div class="box ready"><b>Actions & Stuff</b><p>✓ Instalado/importado automaticamente pelo WeekMine. Nenhuma configuração manual necessária.</p><button onclick="showBedrockTroubleshooting()">Problemas com a instalação</button></div>';
  }
  document.getElementById('requiredItems').innerHTML=h||'<div class="box">Nenhuma configuração adicional.</div>';
 }
 function infoReq(name,id,text){return `<div class="box"><b>${name}</b><p>${text}</p><button onclick="openTutorial('${id}','required',null)">Ver tutorial/explicação</button></div>`}
 
-let bedrockHelpReturnPage='mods', bedrockHelpAnchor='mod-actions';
+let bedrockHelpReturnPage='mods', bedrockHelpAnchor=null;
 function showBedrockTroubleshooting(fromPage=null){
  bedrockHelpReturnPage=fromPage || (document.getElementById('required').classList.contains('active')?'required':'mods');
- bedrockHelpAnchor=bedrockHelpReturnPage==='mods'?'mod-actions':null;
+ bedrockHelpAnchor=bedrockHelpReturnPage==='mods'?null:null;
  go('bedrockHelp');
 }
 function backFromBedrockHelp(){
