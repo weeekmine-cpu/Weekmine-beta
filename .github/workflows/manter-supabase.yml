@@ -9,5 +9,5 @@ jobs:
     steps:
       - name: Consulta o banco
         run: |
-          curl -fsS "https://qnesztctkcuzmztwiemv.supabase.co/rest/v1/site_stats?select=verified_accounts&id=eq.1" \
-            -H "apikey: sb_publishable_vl4A3aTU3Nbad19I_jCStw_DQR0ay12"
+          curl -fsS "https://emgctohdibaeueqmwkko.supabase.co/rest/v1/site_stats?select=verified_accounts&id=eq.1" \
+            -H "apikey: sb_publishable_BNgoek7ZFAIPxbfiyVfPUw_YTCJZD9w"
