@@ -64,7 +64,7 @@ label{font-family:'Pixelify Sans',monospace;font-size:14px;color:#c084fc}
 .steps{padding:12px 16px;background:#0f0c14;border:1px solid #2a2236;margin-bottom:22px;font-family:'Pixelify Sans',monospace;font-size:14px;color:#8f8c9c;clip-path:var(--px)}
 .steps b{color:#c084fc;font-weight:400}
 .tutorial-step{border-top:1px solid #2a2236;padding:16px 0}
-.image-slot{height:140px;border:1px dashed #4a3570;background:#0f0c14;display:flex;align-items:center;justify-content:center;color:#8f8c9c;margin:8px 0;font-family:'Pixelify Sans',monospace}
+.image-slot{display:none!important;height:140px;border:1px dashed #4a3570;background:#0f0c14;display:flex;align-items:center;justify-content:center;color:#8f8c9c;margin:8px 0;font-family:'Pixelify Sans',monospace}
 .avatar-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .avatar{width:72px;height:72px;border:1px solid #4a3570;background:#160f22;object-fit:cover;clip-path:var(--px)}
 .statbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{border:1px solid #2a2236;padding:10px 12px}
@@ -756,6 +756,7 @@ const tutorialData={
   desc:'O WeekMine já prepara o mod e a conexão. Este guia serve apenas para ajustar microfone, saída de áudio, volume e controles.',
   meta:'Java • Todos os perfis • Configuração opcional • Conexão automática pelo WeekMine.',
   custom:'voicejava',
+  fonte:[['Wiki oficial do Simple Voice Chat','https://modrepo.de/minecraft/voicechat/wiki'],['Página do mod no Modrinth','https://modrinth.com/plugin/simple-voice-chat']],
   steps:[
    'Dentro do Minecraft, pressione V para abrir a interface do Voice Chat.',
    'Abra as configurações e escolha seu microfone e dispositivo de saída. Faça o teste de áudio.',
@@ -767,10 +768,11 @@ const tutorialData={
   desc:'O Bedrock participa do sistema de voz através da ponte do WeekMine. O recurso é opcional: você pode jogar normalmente sem ele, mas ele torna conversas e exploração mais imersivas.',
   meta:'Bedrock • Todos os perfis • Opcional • Tutorial guiado.',
   custom:'voicebedrock',
+  fonte:[['Guia oficial do SimpleVoice-Geyser','https://theodoremeyer.github.io/projects/simplevoicegeyser/'],['Página no Modrinth','https://modrinth.com/plugin/simplevoice-geyser']],
   steps:[
-   'Entre normalmente no WeekMine pelo Minecraft Bedrock e abra a opção de Voice Chat indicada pelo servidor.',
-   'Abra a interface de voz e permita o acesso ao microfone quando o navegador/dispositivo solicitar.',
-   'Confirme o estado CONECTADO e faça um teste com outro jogador. Se não ouvir nada, confira as permissões de microfone e saída de áudio.'
+   'Entre no WeekMine pelo Minecraft Bedrock e defina sua senha de voz com o comando /svg pswd SUA_SENHA.',
+   'Abra o link do Voice Chat no navegador (o link é informado pela administração), entre com seu nome e a senha criada e permita o acesso ao microfone.',
+   'Confirme que está CONECTADO e faça um teste com outro jogador. Se não ouvir nada, confira as permissões de microfone e saída de áudio do navegador.'
   ]
  },
  tSodium:{
@@ -778,6 +780,7 @@ const tutorialData={
   desc:'O Sodium melhora a renderização do Minecraft Java. O WeekMine instala o mod e aplica uma base de configuração; aqui você entende o preset recomendado e como ganhar mais FPS.',
   meta:'Java • Todos os perfis • Tutorial de desempenho.',
   custom:'sodium',
+  fonte:[['Página oficial do Sodium (Modrinth)','https://modrinth.com/mod/sodium']],
   steps:[
    'Abra Opções → Vídeo. O menu de vídeo do Sodium estará disponível automaticamente no Client Pack.',
    'Confira Render Distance, Simulation Distance, gráficos, partículas e distância de entidades usando o preset do seu perfil.',
@@ -789,8 +792,9 @@ const tutorialData={
   desc:'O Distant Horizons desenha versões simplificadas do terreno distante (LODs), permitindo enxergar muito além dos chunks normais.',
   meta:'Java • Médio e Ultra • Pode aumentar uso de CPU, GPU, RAM/VRAM e armazenamento.',
   custom:'dh',
+  fonte:[['Página oficial do Distant Horizons (Modrinth)','https://modrinth.com/mod/distanthorizons']],
   steps:[
-   'Abra as configurações do Distant Horizons pelo menu do mod.',
+   'Vá em Opções e clique no botão quadrado à direita do controle de FOV: ele abre as configurações do Distant Horizons.',
    'Use o preset WeekMine correspondente ao seu perfil. Médio prioriza equilíbrio; Ultra aumenta alcance e qualidade.',
    'Durante a primeira exploração, dê tempo para os LODs serem gerados. Se houver travamentos, reduza distância/qualidade e carga de CPU.'
   ]
@@ -800,6 +804,7 @@ const tutorialData={
   desc:'O Iris adiciona suporte a shader packs. O WeekMine não escolhe nem exige um shader: você decide qual usar.',
   meta:'Java • Recurso opcional • Shaders podem reduzir bastante o FPS.',
   custom:'iris',
+  fonte:[['Página oficial do Iris (Modrinth)','https://modrinth.com/mod/iris'],['Site do Iris','https://irisshaders.dev']],
   steps:[
    'Abra Opções → Vídeo → Shader Packs.',
    'Adicione o shader escolhido à pasta de shader packs (ou arraste-o para a tela, quando suportado), atualize a lista e selecione-o.',
@@ -1257,7 +1262,7 @@ function openTutorial(id,fromPage='tutorialIndex',anchor=null){
  document.getElementById('step3').textContent=t.steps[2];
  document.getElementById('tutorialDone').textContent='';
  const c=document.getElementById('tutorialCustom');c.innerHTML='';
- c.innerHTML=tutorialExtra(t.custom);
+ c.innerHTML=tutorialExtra(t.custom)+(t.fonte?'<div class="box"><h3 style="margin-top:0">Fonte oficial, com imagens</h3><p class="muted">As capturas e explicações completas estão na página do próprio mod:</p>'+t.fonte.map(([n,u])=>'<p style="margin:6px 0"><a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a></p>').join('')+'</div>':'');
  const labels=tutorialImageLabels(t.custom);
  document.getElementById('tutorialImage1').textContent=labels[0];
  document.getElementById('tutorialImage2').textContent=labels[1];
@@ -1269,7 +1274,7 @@ function tutorialExtra(kind){
  if(kind==='dh') return `<div class="preset"><h3>Preset MÉDIO</h3><p>LOD moderado, qualidade equilibrada e carga de CPU conservadora.</p><div class="effect">Efeito colateral: durante geração inicial pode haver uso extra de CPU/RAM e armazenamento.</div></div>
  <div class="preset"><h3>Preset ULTRA</h3><p>Maior alcance e qualidade de LOD.</p><div class="effect">Efeito colateral: maior consumo de CPU, GPU, RAM/VRAM e espaço em disco.</div></div>`;
  if(kind==='voicejava') return `<div class="note"><b>Você não precisa configurar IP ou porta.</b> O Client Pack/servidor cuidará da conexão. O tutorial é para áudio e controles.</div>`;
- if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. As imagens definitivas desta seção serão capturas da própria interface WeekMine após fecharmos o fluxo de produção.</div>`;
+ if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. O link do Voice Chat no navegador é passado pela administração do servidor.</div>`;
  if(kind==='iris') return `<div class="note"><b>O WeekMine não recomenda um shader específico.</b> O Iris apenas fornece suporte. Cada shader possui requisitos e configurações próprias.</div>`;
  return '';
 }
