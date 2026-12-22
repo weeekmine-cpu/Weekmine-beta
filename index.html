@@ -768,11 +768,11 @@ const tutorialData={
   desc:'O Bedrock participa do sistema de voz através da ponte do WeekMine. O recurso é opcional: você pode jogar normalmente sem ele, mas ele torna conversas e exploração mais imersivas.',
   meta:'Bedrock • Todos os perfis • Opcional • Tutorial guiado.',
   custom:'voicebedrock',
-  fonte:[['Guia oficial do SimpleVoice-Geyser','https://theodoremeyer.github.io/projects/simplevoicegeyser/'],['Página no Modrinth','https://modrinth.com/plugin/simplevoice-geyser']],
+  fonte:[['Guia oficial do SimpleVoice-Geyser','http://theo.2bameyer.net/projects/simplevoicegeyser/'],['Página no Modrinth','https://modrinth.com/plugin/simplevoice-geyser']],
   steps:[
-   'Entre no WeekMine pelo Minecraft Bedrock e defina sua senha de voz com o comando /svg pswd SUA_SENHA.',
-   'Abra o link do Voice Chat no navegador (o link é informado pela administração), entre com seu nome e a senha criada e permita o acesso ao microfone.',
-   'Confirme que está CONECTADO e faça um teste com outro jogador. Se não ouvir nada, confira as permissões de microfone e saída de áudio do navegador.'
+   'Entre no WeekMine pelo Minecraft Bedrock e digite /svg no chat. No formulário que abrir, crie sua senha de voz (8 a 32 caracteres). Pelo formulário, a senha não aparece no chat.',
+   'Sem sair do jogo, abra o link do Voice Chat no navegador do celular ou do PC (Chrome ou outro recente); o link é passado pela administração. Digite seu nome de jogador com o ponto na frente (o prefixo dos jogadores Bedrock, ex.: .SeuNome) e a senha criada.',
+   'Permita o microfone quando o navegador pedir e fale com alguém por perto para testar. Se sair do jogo, a voz desconecta: entre de novo e reabra o site.'
   ]
  },
  tSodium:{
@@ -1274,7 +1274,7 @@ function tutorialExtra(kind){
  if(kind==='dh') return `<div class="preset"><h3>Preset MÉDIO</h3><p>LOD moderado, qualidade equilibrada e carga de CPU conservadora.</p><div class="effect">Efeito colateral: durante geração inicial pode haver uso extra de CPU/RAM e armazenamento.</div></div>
  <div class="preset"><h3>Preset ULTRA</h3><p>Maior alcance e qualidade de LOD.</p><div class="effect">Efeito colateral: maior consumo de CPU, GPU, RAM/VRAM e espaço em disco.</div></div>`;
  if(kind==='voicejava') return `<div class="note"><b>Você não precisa configurar IP ou porta.</b> O Client Pack/servidor cuidará da conexão. O tutorial é para áudio e controles.</div>`;
- if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. O link do Voice Chat no navegador é passado pela administração do servidor.</div>`;
+ if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. Quem joga no Java com o mod Simple Voice Chat não precisa disso: a voz já funciona direto no jogo. O link do site de voz é passado pela administração.</div>`;
  if(kind==='iris') return `<div class="note"><b>O WeekMine não recomenda um shader específico.</b> O Iris apenas fornece suporte. Cada shader possui requisitos e configurações próprias.</div>`;
  return '';
 }
@@ -1283,7 +1283,7 @@ function tutorialImageLabels(kind){
   sodium:['SODIUM — tela de Video Settings','SODIUM — Render/Simulation Distance e qualidade','SODIUM — teste de FPS / ajuste final'],
   dh:['DISTANT HORIZONS — abrir configurações','DISTANT HORIZONS — Quality/Distance/CPU','DISTANT HORIZONS — resultado dos LODs no mundo'],
   voicejava:['VOICE CHAT — pressione V / menu principal','VOICE CHAT — microfone, speaker e volume','VOICE CHAT — indicador conectado no servidor'],
-  voicebedrock:['WEEKMINE BEDROCK — abrir Voice Chat','SIMPLEVOICE-GEYSER — permitir microfone / interface','SIMPLEVOICE-GEYSER — estado CONECTADO'],
+  voicebedrock:['SIMPLEVOICE-GEYSER — /svg e senha','SIMPLEVOICE-GEYSER — site de voz e login','SIMPLEVOICE-GEYSER — microfone e teste'],
   iris:['IRIS — abrir Shader Packs','IRIS — adicionar e selecionar shader','IRIS — Apply / testar / desligar se necessário'],
  };
  return map[kind]||['CAPTURA — PASSO 1','CAPTURA — PASSO 2','CAPTURA — PASSO 3'];
