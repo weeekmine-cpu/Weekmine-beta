@@ -1368,4 +1368,12 @@ document.querySelectorAll('.steps').forEach(bar=>{
   bar.querySelectorAll('a.etapa').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault(); a.dataset.id==='account'?openAccount():go(a.dataset.id);}));
 });
 </script>
+<script>
+// Enter envia o formulário de login/cadastro
+[['loginForm','loginButton'],['registerForm','registerButton']].forEach(([f,b])=>{
+  document.querySelectorAll('#'+f+' input').forEach(i=>i.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault(); const btn=document.getElementById(b); if(!btn.disabled) btn.click();}
+  }));
+});
+</script>
 </body></html>
