@@ -1274,7 +1274,16 @@ function tutorialExtra(kind){
  if(kind==='dh') return `<div class="preset"><h3>Preset MÉDIO</h3><p>LOD moderado, qualidade equilibrada e carga de CPU conservadora.</p><div class="effect">Efeito colateral: durante geração inicial pode haver uso extra de CPU/RAM e armazenamento.</div></div>
  <div class="preset"><h3>Preset ULTRA</h3><p>Maior alcance e qualidade de LOD.</p><div class="effect">Efeito colateral: maior consumo de CPU, GPU, RAM/VRAM e espaço em disco.</div></div>`;
  if(kind==='voicejava') return `<div class="note"><b>Você não precisa configurar IP ou porta.</b> O Client Pack/servidor cuidará da conexão. O tutorial é para áudio e controles.</div>`;
- if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. Quem joga no Java com o mod Simple Voice Chat não precisa disso: a voz já funciona direto no jogo. O link do site de voz é passado pela administração.</div>`;
+ if(kind==='voicebedrock') return `<div class="note"><b>Importante:</b> SimpleVoice-Geyser é opcional. Quem joga no Java com o mod Simple Voice Chat não precisa disso: a voz já funciona direto no jogo. O link do site de voz é passado pela administração.</div>
+<div class="box"><h3 style="margin-top:0">Pelo celular</h3>
+<p><b>Android:</b> em vez do navegador, dá para usar o app <b>Svg-App</b> (Android 7 ou mais novo), com o mesmo nome e senha.</p>
+<p><b>iPhone:</b> não há app, e o navegador pode pausar o microfone quando o Minecraft fica na frente. Se a voz cair, use o canal de voz da equipe no Discord (abaixo).</p></div>
+<div class="box"><h3 style="margin-top:0">Alternativa: canal de voz da equipe no Discord</h3>
+<p>Funciona em qualquer aparelho, inclusive no iPhone, e a voz continua mesmo com o Minecraft aberto na frente.</p>
+<ol><li>Entre no Discord do WeekMine e abra o canal de voz da sua equipe.</li>
+<li>Permita o microfone e deixe o Discord aberto em segundo plano.</li>
+<li>Volte para o Minecraft e jogue normalmente. Sua equipe ouve você de qualquer lugar do mapa.</li></ol>
+<p class="muted">O voice chat do jogo é por proximidade (ouve quem está perto). O canal do Discord é para a equipe toda, a qualquer distância. Dá para usar os dois.</p></div>`;
  if(kind==='iris') return `<div class="note"><b>O WeekMine não recomenda um shader específico.</b> O Iris apenas fornece suporte. Cada shader possui requisitos e configurações próprias.</div>`;
  return '';
 }
