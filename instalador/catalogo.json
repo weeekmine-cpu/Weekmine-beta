@@ -238,5 +238,34 @@
     ],
     "Depende": [],
     "Conflita": []
+  },
+  {
+    "Id": "creativecore",
+    "Url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/jyLHWJlj/CreativeCore_FABRIC_v2.14.11_mc1.21.11.jar",
+    "Sha256": "A8E759B023B2DE920022D32D1E09BD3C6C9AD32546CCC114F1951100C58984D8",
+    "Destino": "mods",
+    "Perfis": [
+      "medio",
+      "ultra"
+    ],
+    "Depende": [
+      "fabric-api"
+    ],
+    "Conflita": []
+  },
+  {
+    "Id": "ambientsounds",
+    "Url": "https://cdn.modrinth.com/data/fM515JnW/versions/JZUqW70J/AmbientSounds_FABRIC_v6.3.5_mc1.21.11.jar",
+    "Sha256": "E2A657AD18FCC4382418DCFF9DDC411AE4912001C8CB90766020BB7CFDCBB9FB",
+    "Destino": "mods",
+    "Perfis": [
+      "medio",
+      "ultra"
+    ],
+    "Depende": [
+      "fabric-api",
+      "creativecore"
+    ],
+    "Conflita": []
   }
 ]
