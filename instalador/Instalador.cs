@@ -19,7 +19,7 @@ public static class Instalador
 
     static HttpClient CriarHttp()
     {
-        var h = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        var h = new HttpClient { Timeout = TimeSpan.FromMinutes(60) };
         h.DefaultRequestHeaders.UserAgent.ParseAdd("weekmine-installer/0.3 (https://weekmine-beta.vercel.app)");
         return h;
     }

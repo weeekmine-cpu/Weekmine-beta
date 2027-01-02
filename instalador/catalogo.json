@@ -267,5 +267,16 @@
       "creativecore"
     ],
     "Conflita": []
+  },
+  {
+    "Id": "vindsvept-music",
+    "Url": "https://cdn.modrinth.com/data/6GsyhXB3/versions/Rk3p3Cjz/Vindsvept%20Music%20Replace.zip",
+    "Sha256": "8D22B9705BDC7091349F32792F4B1B04230D56AEDD28E8B11C9F9D68955D2813",
+    "Destino": "resourcepacks",
+    "Perfis": [
+      "ultra"
+    ],
+    "Depende": [],
+    "Conflita": []
   }
 ]
